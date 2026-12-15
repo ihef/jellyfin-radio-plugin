@@ -1,0 +1,488 @@
+{
+  "format": "jellyfin-internet-radio-stations",
+  "version": 1,
+  "name": "Starter stations",
+  "settings": {
+    "showAllStationsFolder": true
+  },
+  "folders": [
+    {
+      "name": "Eclectic & Indie"
+    },
+    {
+      "name": "Chill & Ambient"
+    },
+    {
+      "name": "Jazz & Classical"
+    },
+    {
+      "name": "Classic Rock & 80s"
+    },
+    {
+      "name": "Hits"
+    },
+    {
+      "name": "News & Talk"
+    },
+    {
+      "name": "Europe"
+    }
+  ],
+  "stations": [
+    {
+      "name": "FIP",
+      "streamUrl": "https://icecast.radiofrance.fr/fip-hifi.aac",
+      "folder": "Eclectic & Indie",
+      "format": "aac",
+      "genres": [
+        "eclectic",
+        "jazz",
+        "world"
+      ],
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/FIP_logo_2021.svg/500px-FIP_logo_2021.svg.png",
+      "homepageUrl": "https://www.radiofrance.fr/fip",
+      "description": "Radio France's eclectic music station, Paris.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "a349e1e9-2844-443a-973b-09a02fa12c8e"
+    },
+    {
+      "name": "Radio Paradise",
+      "streamUrl": "https://stream.radioparadise.com/aac-320",
+      "folder": "Eclectic & Indie",
+      "format": "aac",
+      "genres": [
+        "eclectic",
+        "rock",
+        "listener supported"
+      ],
+      "logoUrl": "https://vsh-smedia.radioparadise.com/uploads/RP_Logo_Flat_HCR_Green_1_18a033c355.png",
+      "homepageUrl": "https://radioparadise.com/",
+      "description": "Listener-supported eclectic mix from California.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "9617a958-0601-11e8-ae97-52543be04c81"
+    },
+    {
+      "name": "KEXP 90.3 Seattle",
+      "streamUrl": "https://kexp.streamguys1.com/kexp160.aac",
+      "folder": "Eclectic & Indie",
+      "format": "aac",
+      "genres": [
+        "indie",
+        "alternative",
+        "public radio"
+      ],
+      "logoUrl": "https://www.kexp.org/apple-touch-icon.png",
+      "homepageUrl": "https://www.kexp.org/",
+      "description": "Listener-powered music station, Seattle.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "dd02972f-8d91-449d-8d64-bd636a4a9ed0"
+    },
+    {
+      "name": "KCRW 89.9 Los Angeles",
+      "streamUrl": "https://streams.kcrw.com/kcrw_aac",
+      "folder": "Eclectic & Indie",
+      "format": "aac",
+      "genres": [
+        "eclectic",
+        "news",
+        "public radio"
+      ],
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/c/c4/KCRW_2025_BLACK_LOGO_FILLED.png/500px-KCRW_2025_BLACK_LOGO_FILLED.png",
+      "homepageUrl": "https://www.kcrw.com/",
+      "description": "Public radio music and news, Santa Monica.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "8dab6197-8529-4ae7-9fa3-01bfa4f8a25a"
+    },
+    {
+      "name": "The Current 89.3",
+      "streamUrl": "https://current.stream.publicradio.org/current.aac",
+      "folder": "Eclectic & Indie",
+      "format": "aac",
+      "genres": [
+        "indie",
+        "alternative",
+        "public radio"
+      ],
+      "logoUrl": "https://www.thecurrent.org/images/the-current-default-social-image.png",
+      "homepageUrl": "https://www.thecurrent.org/",
+      "description": "Minnesota Public Radio's music station.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "a2eaae1f-2471-49ef-9e9c-0fc303f5c4b7"
+    },
+    {
+      "name": "WERS 88.9 Boston",
+      "streamUrl": "http://marconi.emerson.edu:8000/wers",
+      "folder": "Eclectic & Indie",
+      "format": "mp3",
+      "genres": [
+        "indie",
+        "college",
+        "public radio"
+      ],
+      "logoUrl": "https://wers.org/wp-content/uploads/2021/09/cropped-cropped-wers-favicon-1-270x270.png",
+      "homepageUrl": "https://wers.org/",
+      "description": "Emerson College radio, Boston.",
+      "enabled": true,
+      "playThroughServer": true,
+      "userAgent": "",
+      "radioBrowserId": "0bbd84df-bf8f-4fb9-acbe-61e83075b5bd"
+    },
+    {
+      "name": "WFMU 91.1 Freeform",
+      "streamUrl": "https://stream0.wfmu.org/freeform-128k",
+      "folder": "Eclectic & Indie",
+      "format": "mp3",
+      "genres": [
+        "freeform",
+        "eclectic",
+        "independent"
+      ],
+      "logoUrl": "https://wfmu.org/images/wfmu_logo_94.gif",
+      "homepageUrl": "https://wfmu.org/",
+      "description": "Independent freeform radio, Jersey City.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "61d90ec1-615e-489b-a175-110076596a3b"
+    },
+    {
+      "name": "NTS 1",
+      "streamUrl": "https://stream-relay-geo.ntslive.net/stream",
+      "folder": "Eclectic & Indie",
+      "format": "mp3",
+      "genres": [
+        "eclectic",
+        "electronic",
+        "dj mixes"
+      ],
+      "logoUrl": "https://www.nts.live/apple-touch-icon.png",
+      "homepageUrl": "https://www.nts.live/",
+      "description": "Online radio from London, channel 1.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "961e6cac-0601-11e8-ae97-52543be04c81"
+    },
+    {
+      "name": "SomaFM Groove Salad",
+      "streamUrl": "https://ice5.somafm.com/groovesalad-128-mp3",
+      "folder": "Chill & Ambient",
+      "format": "mp3",
+      "genres": [
+        "ambient",
+        "downtempo",
+        "chillout"
+      ],
+      "logoUrl": "https://somafm.com/img3/groovesalad-400.jpg",
+      "homepageUrl": "https://somafm.com/groovesalad/",
+      "description": "Ambient and downtempo beats from SomaFM.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "960cf833-0601-11e8-ae97-52543be04c81"
+    },
+    {
+      "name": "SomaFM Drone Zone",
+      "streamUrl": "https://ice4.somafm.com/dronezone-128-mp3",
+      "folder": "Chill & Ambient",
+      "format": "mp3",
+      "genres": [
+        "ambient",
+        "drone"
+      ],
+      "logoUrl": "https://somafm.com/img3/dronezone-400.jpg",
+      "homepageUrl": "https://somafm.com/dronezone/",
+      "description": "Atmospheric ambient space music from SomaFM.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "960eb2e9-0601-11e8-ae97-52543be04c81"
+    },
+    {
+      "name": "SomaFM Secret Agent",
+      "streamUrl": "https://ice5.somafm.com/secretagent-128-mp3",
+      "folder": "Chill & Ambient",
+      "format": "mp3",
+      "genres": [
+        "lounge",
+        "downtempo",
+        "sixties"
+      ],
+      "logoUrl": "https://somafm.com/img3/secretagent-400.jpg",
+      "homepageUrl": "https://somafm.com/secretagent/",
+      "description": "Lounge and spy-movie soundtracks from SomaFM.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "960c7c81-0601-11e8-ae97-52543be04c81"
+    },
+    {
+      "name": "Jazz24",
+      "streamUrl": "https://knkx-live-a.edge.audiocdn.com/6285_256k",
+      "folder": "Jazz & Classical",
+      "format": "aac",
+      "genres": [
+        "jazz"
+      ],
+      "logoUrl": "https://www.jazz24.org/apple-touch-icon.png",
+      "homepageUrl": "https://www.jazz24.org/",
+      "description": "Round-the-clock jazz from KNKX, Seattle.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "1d730b8a-49e2-403d-870c-07b1e27be7fd"
+    },
+    {
+      "name": "WWOZ 90.7 New Orleans",
+      "streamUrl": "https://wwoz-sc.streamguys1.com/wwoz-hi.mp3",
+      "folder": "Jazz & Classical",
+      "format": "mp3",
+      "genres": [
+        "jazz",
+        "blues",
+        "new orleans"
+      ],
+      "logoUrl": "https://www.wwoz.org/sites/default/files/favicons-bw/apple-touch-icon-180x180.png",
+      "homepageUrl": "https://www.wwoz.org/",
+      "description": "New Orleans jazz and heritage station.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "9ceb61e8-5101-11e9-a4d7-52543be04c81"
+    },
+    {
+      "name": "101 Smooth Jazz",
+      "streamUrl": "https://jking.cdnstream1.com/b22139_128mp3",
+      "folder": "Jazz & Classical",
+      "format": "mp3",
+      "genres": [
+        "smooth jazz"
+      ],
+      "logoUrl": "https://101smoothjazz.com/index_html_files/34958.webp",
+      "homepageUrl": "https://101smoothjazz.com/",
+      "description": "Smooth jazz around the clock.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "d28420a4-eccf-47a2-ace1-088c7e7cb7e0"
+    },
+    {
+      "name": "WQXR 105.9 New York",
+      "streamUrl": "https://stream.wqxr.org/wqxr",
+      "folder": "Jazz & Classical",
+      "format": "mp3",
+      "genres": [
+        "classical",
+        "public radio"
+      ],
+      "logoUrl": "https://media.wnyc.org/i/300/300/c/80/1/wqxr_square_logo.png",
+      "homepageUrl": "https://www.wqxr.org/",
+      "description": "New York's classical music station.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "a2bd7f10-4831-416a-939c-729be46ec76a"
+    },
+    {
+      "name": "YourClassical Relax",
+      "streamUrl": "https://relax.stream.publicradio.org/relax.mp3",
+      "folder": "Jazz & Classical",
+      "format": "mp3",
+      "genres": [
+        "classical",
+        "relaxing"
+      ],
+      "logoUrl": "https://www.yourclassical.org/yc-fallback-square.png",
+      "homepageUrl": "https://www.yourclassical.org/",
+      "description": "Calm classical music from Minnesota Public Radio.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "960ac54b-0601-11e8-ae97-52543be04c81"
+    },
+    {
+      "name": "Classic Vinyl HD",
+      "streamUrl": "https://icecast.walmradio.com:8443/classic",
+      "folder": "Classic Rock & 80s",
+      "format": "mp3",
+      "genres": [
+        "oldies",
+        "1930s-1960s"
+      ],
+      "logoUrl": "https://icecast.walmradio.com:8443/classic.jpg",
+      "homepageUrl": "https://walmradio.com/classic",
+      "description": "Classic pop and standards from vinyl.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "d1a54d2e-623e-4970-ab11-35f7b56c5ec3"
+    },
+    {
+      "name": "Heart 80s",
+      "streamUrl": "https://media-ssl.musicradio.com/Heart80sMP3",
+      "folder": "Classic Rock & 80s",
+      "format": "mp3",
+      "genres": [
+        "80s",
+        "pop"
+      ],
+      "logoUrl": "https://www.heart.co.uk/assets_v4r/heart/img/favicon-196x196.png",
+      "homepageUrl": "https://www.heart.co.uk/80s",
+      "description": "Eighties hits from Global, UK.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "c4077677-dc2f-11e9-a8ba-52543be04c81"
+    },
+    {
+      "name": "SomaFM Underground 80s",
+      "streamUrl": "https://ice4.somafm.com/u80s-128-mp3",
+      "folder": "Classic Rock & 80s",
+      "format": "mp3",
+      "genres": [
+        "80s",
+        "new wave",
+        "synthpop"
+      ],
+      "logoUrl": "https://somafm.com/img3/u80s-400.png",
+      "homepageUrl": "https://somafm.com/u80s/",
+      "description": "Early 80s UK synthpop and new wave from SomaFM, San Francisco.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "9614b5e5-0601-11e8-ae97-52543be04c81"
+    },
+    {
+      "name": "Dance Wave!",
+      "streamUrl": "https://dancewave.online/dance.mp3",
+      "folder": "Hits",
+      "format": "mp3",
+      "genres": [
+        "dance",
+        "electronic"
+      ],
+      "logoUrl": "https://dancewave.online/images/dw-logo_270x270.png",
+      "homepageUrl": "https://dancewave.online/",
+      "description": "Dance music from Hungary.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "962cc6df-0601-11e8-ae97-52543be04c81"
+    },
+    {
+      "name": "WBUR 90.9 Boston",
+      "streamUrl": "https://fm909.wbur.org/wbur_www",
+      "folder": "News & Talk",
+      "format": "mp3",
+      "genres": [
+        "news",
+        "talk",
+        "public radio"
+      ],
+      "logoUrl": "https://media.wbur.org/wp/2016/06/wbur_hero_logo_tile_TY_3000x3000-1920x1920.jpg",
+      "homepageUrl": "https://www.wbur.org/",
+      "description": "Boston's NPR news station.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "f7517539-fc35-41d8-9394-a968bd897662"
+    },
+    {
+      "name": "BBC World Service",
+      "streamUrl": "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",
+      "folder": "News & Talk",
+      "format": "mp3",
+      "genres": [
+        "news",
+        "talk"
+      ],
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/BBC_World_Service_2022_(Boxed).svg/500px-BBC_World_Service_2022_(Boxed).svg.png",
+      "homepageUrl": "https://www.bbc.co.uk/sounds/play/live:bbc_world_service",
+      "description": "International news from the BBC.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "598c4d0e-6b06-43fb-bff4-717c591213a9"
+    },
+    {
+      "name": "France Inter",
+      "streamUrl": "https://icecast.radiofrance.fr/franceinter-hifi.aac",
+      "folder": "Europe",
+      "format": "aac",
+      "genres": [
+        "news",
+        "talk",
+        "french"
+      ],
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/France_Inter_logo_2021.svg/500px-France_Inter_logo_2021.svg.png",
+      "homepageUrl": "https://www.radiofrance.fr/franceinter",
+      "description": "Radio France's main station, in French.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "f760fce4-6d26-4203-9eb6-cf25e8799716"
+    },
+    {
+      "name": "France Info",
+      "streamUrl": "https://icecast.radiofrance.fr/franceinfo-hifi.aac",
+      "folder": "Europe",
+      "format": "aac",
+      "genres": [
+        "news",
+        "french"
+      ],
+      "logoUrl": "https://www.francetvinfo.fr/assets/common/images/pwa/ios/120-0cfbd6d4.png",
+      "homepageUrl": "https://www.franceinfo.fr/",
+      "description": "Radio France's rolling news, in French.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "31074f8a-e6f4-11e9-a96c-52543be04c81"
+    },
+    {
+      "name": "Deutschlandfunk",
+      "streamUrl": "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3?aggregator=web",
+      "folder": "Europe",
+      "format": "mp3",
+      "genres": [
+        "news",
+        "talk",
+        "german"
+      ],
+      "logoUrl": "https://www.deutschlandfunk.de/static/img/deutschlandfunk/icons/apple-touch-icon-128x128.png",
+      "homepageUrl": "https://www.deutschlandfunk.de/",
+      "description": "German national news and culture, in German.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "1c3e8be2-5b14-4933-bad3-87cbc227cba4"
+    },
+    {
+      "name": "SWR3",
+      "streamUrl": "https://liveradio.swr.de/sw282p3/swr3/play.mp3",
+      "folder": "Europe",
+      "format": "mp3",
+      "genres": [
+        "pop",
+        "german"
+      ],
+      "logoUrl": "https://swr3.de/assets/swr3/icons/apple-touch-icon.png",
+      "homepageUrl": "https://swr3.de/",
+      "description": "Pop hits from southwest Germany.",
+      "enabled": true,
+      "playThroughServer": false,
+      "userAgent": "",
+      "radioBrowserId": "240d28b9-7858-48d2-a816-9cf8e1875fe8"
+    }
+  ]
+}

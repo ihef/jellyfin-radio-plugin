@@ -1,0 +1,52 @@
+name: Release
+
+# Publish a GitHub Release whose tag is the version in build.yaml (for example v0.8.4.6).
+# This builds the zip from main, attaches it to the release and adds the version to
+# manifest.json on main, which Jellyfin servers read as a plugin repository.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Check the tag matches build.yaml
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VER=$(sed -n 's/^version: "\(.*\)"/\1/p' build.yaml)
+          if [ "${TAG#v}" != "$VER" ]; then
+            echo "Release tag $TAG doesn't match version $VER in build.yaml on main" >&2
+            exit 1
+          fi
+          echo "VER=$VER" >> "$GITHUB_ENV"
+      - name: Build the plugin zip
+        run: bash tools/package.sh dist
+      - name: Attach the zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "dist/InternetRadio_${VER}.zip" --clobber
+      - name: Add the version to manifest.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          python3 tools/update_manifest.py "dist/InternetRadio_${VER}.zip" \
+            "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/InternetRadio_${VER}.zip" \
+            "${GITHUB_REPOSITORY}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "manifest.json: add ${VER}"
+          git push origin HEAD:main

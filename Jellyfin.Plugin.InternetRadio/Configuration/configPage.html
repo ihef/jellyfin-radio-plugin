@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Internet Radio</title>
+</head>
+<body>
+    <div id="InternetRadioConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox,emby-textarea,emby-radio">
+        <style>
+            #InternetRadioConfigPage .irRow { display: flex; align-items: center; gap: 0.5em; padding: 0.6em 0; border-bottom: 1px solid rgba(128, 128, 128, 0.3); }
+            #InternetRadioConfigPage .irRowBody { flex: 1; min-width: 0; }
+            #InternetRadioConfigPage .irRowName { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            #InternetRadioConfigPage .irRowInfo { opacity: 0.75; font-size: 0.9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            #InternetRadioConfigPage .irRowOff .irRowName { opacity: 0.6; }
+            #InternetRadioConfigPage .irRow button { min-width: 0; margin: 0; }
+            #InternetRadioConfigPage .irFieldError { color: #ff6b6b; margin-top: 0.3em; }
+            #InternetRadioConfigPage .irTestRow { display: flex; align-items: center; gap: 1em; margin-top: 0.5em; }
+            #InternetRadioConfigPage .irTestRow .fieldDescription { margin: 0; }
+            #InternetRadioConfigPage .irFormButtons { display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: 1em; }
+            #InternetRadioConfigPage .irFormButtons button { flex: 1; min-width: 8em; margin: 0; }
+            #InternetRadioConfigPage .irMessage { min-height: 1.5em; margin: 0.5em 0; }
+            #InternetRadioConfigPage .irHeader { display: flex; align-items: center; gap: 1em; flex-wrap: wrap; }
+            #InternetRadioConfigPage .irHidden { display: none !important; }
+            #InternetRadioConfigPage .irSearchFields { display: flex; flex-wrap: wrap; gap: 0 1em; align-items: flex-end; }
+            #InternetRadioConfigPage .irSearchFields > div { flex: 1; min-width: 12em; }
+            #InternetRadioConfigPage .irSearchButtons { display: flex; flex-wrap: wrap; gap: 0.5em; }
+            #InternetRadioConfigPage .irSearchButtons button { margin: 0; }
+            #InternetRadioConfigPage .irLogoPreview { display: flex; align-items: center; gap: 1em; margin-top: 0.6em; }
+            #InternetRadioConfigPage .irLogoPreview img { width: 6em; height: 6em; flex: none; object-fit: contain; border-radius: 0.3em; background: rgba(128, 128, 128, 0.15); }
+            #InternetRadioConfigPage .irLogoPreview img:not([src]) { visibility: hidden; }
+            #InternetRadioConfigPage .irLogoPreview img.irFaded { opacity: 0.45; }
+            #InternetRadioConfigPage .irLogoPreview .fieldDescription { margin: 0; }
+            #InternetRadioConfigPage .irLogo { width: 3em; height: 3em; flex: none; object-fit: contain; border-radius: 0.2em; background: rgba(128, 128, 128, 0.15); }
+            #InternetRadioConfigPage .irNote { font-size: 0.9em; color: #e0a030; }
+            #InternetRadioConfigPage .irResultAdd { flex: none; }
+            #InternetRadioConfigPage .irGroupAdd { display: flex; flex-wrap: wrap; gap: 0 1em; align-items: flex-end; }
+            #InternetRadioConfigPage .irGroupAdd > .inputContainer { flex: 1; min-width: 12em; }
+            #InternetRadioConfigPage .irGroupAdd button { margin: 0 0 1.8em 0; }
+            #InternetRadioConfigPage .irFilter { margin: 0.5em 0 0 0; }
+            #InternetRadioConfigPage .irFileButtons { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0.5em 0; }
+            #InternetRadioConfigPage .irFileButtons button { margin: 0; }
+            #InternetRadioConfigPage .irModes { display: flex; flex-wrap: wrap; gap: 0 1.5em; }
+            #InternetRadioConfigPage .irPreview { padding: 0.8em 1em; margin: 0.5em 0; border: 1px solid rgba(128, 128, 128, 0.4); border-radius: 0.3em; }
+            #InternetRadioConfigPage .irPreview p { margin: 0.4em 0; }
+            #InternetRadioConfigPage .irPreview ul { margin: 0.3em 0; padding-left: 1.4em; }
+            #InternetRadioConfigPage .irPreview details { margin: 0.4em 0; }
+        </style>
+        <div data-role="content">
+            <div class="content-primary">
+                <div class="verticalSection">
+                    <h2 class="sectionTitle">Internet Radio</h2>
+                    <p class="fieldDescription">Stations listed here show in the Internet Radio channel for every user on this server. Changes show in the apps a few seconds after you save.</p>
+                </div>
+
+                <div id="irListView" class="verticalSection">
+                    <form id="irSearch" class="verticalSection" novalidate>
+                        <h3 class="sectionTitle" style="margin: 0;">Find a station</h3>
+                        <p class="fieldDescription">Search the Radio Browser catalogue by name, country or tag, then press Add on a station to fill in the station form. The Jellyfin server does the search.</p>
+                        <div class="irSearchFields">
+                            <div class="inputContainer">
+                                <label class="inputLabel inputLabelUnfocused" for="irSearchName">Name</label>
+                                <input id="irSearchName" type="text" is="emby-input" maxlength="100" />
+                            </div>
+                            <div class="selectContainer">
+                                <label class="selectLabel" for="irSearchCountry">Country</label>
+                                <select is="emby-select" id="irSearchCountry" class="emby-select-withcolor emby-select">
+                                    <option value="">Any country</option>
+                                </select>
+                            </div>
+                            <div class="inputContainer">
+                                <label class="inputLabel inputLabelUnfocused" for="irSearchTag">Tag</label>
+                                <input id="irSearchTag" type="text" is="emby-input" maxlength="100" />
+                            </div>
+                        </div>
+                        <div class="irSearchButtons">
+                            <button is="emby-button" type="submit" class="raised button-submit emby-button">
+                                <span>Search</span>
+                            </button>
+                            <button is="emby-button" type="button" id="irSearchClear" class="raised button-cancel emby-button irHidden">
+                                <span>Clear results</span>
+                            </button>
+                        </div>
+                        <div id="irSearchMessage" class="irMessage fieldDescription" role="status"></div>
+                        <div id="irResults"></div>
+                    </form>
+
+                    <div class="irHeader">
+                        <h3 class="sectionTitle" style="margin: 0;">Stations</h3>
+                        <button is="emby-button" type="button" id="irAdd" class="raised button-submit emby-button">
+                            <span>Add station</span>
+                        </button>
+                    </div>
+                    <div class="selectContainer irFilter">
+                        <label class="selectLabel" for="irFilter">Show folder</label>
+                        <select is="emby-select" id="irFilter" class="emby-select-withcolor emby-select">
+                            <option value="">All folders</option>
+                        </select>
+                        <div class="fieldDescription">The arrows move a station among the stations shown. With All folders shown, they set the order in the All stations folder; with one folder shown, the order in that folder.</div>
+                    </div>
+                    <div id="irMessage" class="irMessage fieldDescription" role="status"></div>
+                    <div id="irStations"></div>
+                    <div id="irEmpty" class="irHidden">
+                        <p class="fieldDescription">No stations yet. Use Add station, find one above, or start with the stations that come with the plugin.</p>
+                        <div class="irFileButtons">
+                            <button is="emby-button" type="button" id="irEmptyStarter" class="raised button-submit emby-button">
+                                <span>Load starter stations</span>
+                            </button>
+                        </div>
+                        <p id="irEmptyStarterInfo" class="fieldDescription"></p>
+                    </div>
+
+                    <form id="irGroups" class="verticalSection" novalidate>
+                        <h3 class="sectionTitle" style="margin: 0;">Folders</h3>
+                        <p class="fieldDescription">Each folder with stations in it shows in the Internet Radio channel, in this order, after All stations. Pick a station's folder in its form.</p>
+                        <div id="irGroupList"></div>
+                        <div class="irGroupAdd">
+                            <div class="inputContainer">
+                                <label class="inputLabel inputLabelUnfocused" for="irGroupName">New folder</label>
+                                <input id="irGroupName" type="text" is="emby-input" maxlength="100" />
+                            </div>
+                            <button is="emby-button" type="submit" id="irGroupSave" class="raised button-submit emby-button">
+                                <span>Add</span>
+                            </button>
+                            <button is="emby-button" type="button" id="irGroupCancel" class="raised button-cancel emby-button irHidden">
+                                <span>Cancel</span>
+                            </button>
+                        </div>
+                        <div id="irGroupMessage" class="irMessage fieldDescription" role="status"></div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="irShowAll" type="checkbox" is="emby-checkbox" />
+                                <span>Show an All stations folder</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">A folder that comes first in the channel and holds every station. When it's off, stations with no folder sit in the channel after the folders.</div>
+                        </div>
+                    </form>
+
+                    <div id="irFiles" class="verticalSection">
+                        <h3 class="sectionTitle" style="margin: 0;">Station files</h3>
+                        <p class="fieldDescription">Load the starter stations that come with the plugin, or a station file, M3U or PLS playlist from your computer. You see what the load changes before anything is saved.</p>
+                        <div class="irModes" role="radiogroup" aria-label="How a load meets your list">
+                            <label class="radio-label-block">
+                                <input type="radio" is="emby-radio" name="irMode" id="irModeAdd" value="add" checked />
+                                <span>Add to my stations</span>
+                            </label>
+                            <label class="radio-label-block">
+                                <input type="radio" is="emby-radio" name="irMode" id="irModeReplace" value="replace" />
+                                <span>Replace my stations</span>
+                            </label>
+                        </div>
+                        <div class="fieldDescription">Add keeps your stations and adds the new ones after them. Replace makes your list match the file; stations with the same address keep their favourites.</div>
+                        <div class="irFileButtons">
+                            <button is="emby-button" type="button" id="irLoadStarter" class="raised emby-button">
+                                <span>Load starter stations</span>
+                            </button>
+                            <button is="emby-button" type="button" id="irChooseFile" class="raised emby-button">
+                                <span>Choose file</span>
+                            </button>
+                            <input id="irFile" type="file" accept=".json,.m3u,.m3u8,.pls,application/json,audio/x-mpegurl,audio/x-scpls" class="irHidden" />
+                        </div>
+                        <div id="irImportMessage" class="irMessage fieldDescription" role="status"></div>
+                        <div id="irPreview" class="irPreview irHidden">
+                            <div id="irPreviewBody"></div>
+                            <div class="irFormButtons">
+                                <button is="emby-button" type="button" id="irImportApply" class="raised button-submit emby-button">
+                                    <span>Load</span>
+                                </button>
+                                <button is="emby-button" type="button" id="irImportCancel" class="raised button-cancel emby-button">
+                                    <span>Cancel</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="irFileButtons">
+                            <button is="emby-button" type="button" id="irExportStations" class="raised emby-button">
+                                <span>Export station file</span>
+                            </button>
+                            <button is="emby-button" type="button" id="irExportM3u" class="raised emby-button">
+                                <span>Export M3U</span>
+                            </button>
+                            <button is="emby-button" type="button" id="irDownloadStarter" class="raised emby-button">
+                                <span>Download starter file</span>
+                            </button>
+                        </div>
+                        <div class="fieldDescription">A station file keeps your folders and every station setting, and loads back with nothing lost. M3U is for other radio apps. The starter file is an example to copy and edit.</div>
+                    </div>
+
+                    <div id="irChecks" class="verticalSection">
+                        <h3 class="sectionTitle" style="margin: 0;">Stream checks</h3>
+                        <p class="fieldDescription">Every day at 4 AM the server checks each enabled station's stream and keeps its format and bitrate up to date. A station whose check fails three days in a row is marked unavailable; a good check brings it back. You can change the time under Scheduled Tasks, where the task is called Refresh internet radio stations.</p>
+                        <div class="irFileButtons">
+                            <button is="emby-button" type="button" id="irRefresh" class="raised emby-button">
+                                <span>Check all stations now</span>
+                            </button>
+                        </div>
+                        <div id="irRefreshMessage" class="irMessage fieldDescription" role="status"></div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="irHideUnavailable" type="checkbox" is="emby-checkbox" />
+                                <span>Hide unavailable stations</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Leaves stations marked unavailable out of the channel. They stay in this list, flagged, and come back when a check works again.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="verticalSection">
+                    <div class="sectionTitleContainer">
+                        <h3 class="sectionTitle" style="margin: 0;">Now playing</h3>
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="irShowNowPlaying" type="checkbox" is="emby-checkbox" />
+                            <span>Show the song in the Jellyfin apps</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">While a station plays, the web and Android apps show its current song and artist, also while they control a Sonos or other DLNA speaker. The song comes from the station's stream or, for Radio France and SomaFM, from the station's website. Stations that send no song info keep showing their name. After a change, reload the Jellyfin page in your browser.</div>
+                    </div>
+                    <div id="irNowPlayingMessage" class="irMessage fieldDescription" role="status"></div>
+                </div>
+
+                <form id="irForm" class="verticalSection irHidden" novalidate>
+                    <h3 id="irFormTitle" class="sectionTitle">Add station</h3>
+                    <p id="irFormFrom" class="fieldDescription irHidden"></p>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="irName">Name</label>
+                        <input id="irName" name="Name" type="text" is="emby-input" maxlength="200" required />
+                        <div class="irFieldError" data-for="Name"></div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="irStreamUrl">Stream address</label>
+                        <input id="irStreamUrl" name="StreamUrl" type="url" is="emby-input" maxlength="2048" required />
+                        <div class="fieldDescription">The station's stream, starting with http:// or https://. A playlist address (.pls, .m3u, .asx or .xspf) works too, and plays the stream it lists; an HLS address (.m3u8) plays converted by the server. When you save, the server opens the stream for a few seconds to learn its format, sample rate and bitrate, which speakers such as Sonos need to play it as it is.</div>
+                        <div class="irFieldError" data-for="StreamUrl"></div>
+                        <div class="irTestRow">
+                            <button is="emby-button" type="button" id="irTest" class="raised emby-button">
+                                <span>Test</span>
+                            </button>
+                            <div id="irTestResult" class="fieldDescription" role="status" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="irFormat">Stream format</label>
+                        <select is="emby-select" id="irFormat" name="Format" class="emby-select-withcolor emby-select">
+                            <option value="">Guess from the address</option>
+                            <option value="mp3">MP3</option>
+                            <option value="aac">AAC</option>
+                            <option value="vorbis">Ogg Vorbis</option>
+                            <option value="opus">Ogg Opus</option>
+                            <option value="hls">HLS (converted by the server)</option>
+                        </select>
+                        <div id="irFormatHint" class="fieldDescription"></div>
+                        <div class="irFieldError" data-for="Format"></div>
+                    </div>
+
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="irGroup">Folder</label>
+                        <select is="emby-select" id="irGroup" name="GroupId" class="emby-select-withcolor emby-select">
+                            <option value="">No folder</option>
+                        </select>
+                        <div class="fieldDescription">The station shows in this folder, and in All stations. Add folders under Folders on the main page.</div>
+                        <div class="irFieldError" data-for="GroupId"></div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="irPlayThroughServer" name="PlayThroughServer" type="checkbox" is="emby-checkbox" />
+                            <span>Play through server</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Players get this station from Jellyfin instead of straight from the station. Jellyfin passes the stream on without converting it. Turn this on when Jellyfin is opened over https and the station's address is http only, or when a player can't reach the station.</div>
+                        <div id="irPlayThroughHls" class="fieldDescription checkboxFieldDescription irHidden">An HLS station always plays through the server, which converts it, so this is on.</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="irEnabled" name="Enabled" type="checkbox" is="emby-checkbox" />
+                            <span>Show in the channel</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Turn this off to hide the station without removing it.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="irDescription">Description</label>
+                        <textarea id="irDescription" name="Description" is="emby-textarea" rows="3" maxlength="4000"></textarea>
+                        <div class="irFieldError" data-for="Description"></div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="irGenres">Genres</label>
+                        <input id="irGenres" name="Genres" type="text" is="emby-input" />
+                        <div class="fieldDescription">Separate genres with commas, for example Jazz, Soul.</div>
+                        <div class="irFieldError" data-for="Genres"></div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="irLogoUrl">Logo address</label>
+                        <input id="irLogoUrl" name="LogoUrl" type="url" is="emby-input" maxlength="2048" />
+                        <div class="fieldDescription">Optional. Without one, the station shows the plugin's radio picture.</div>
+                        <div class="irFieldError" data-for="LogoUrl"></div>
+                        <div id="irLogoPreview" class="irLogoPreview">
+                            <img id="irLogoPreviewImg" alt="The picture the station will show" referrerpolicy="no-referrer" />
+                            <div id="irLogoPreviewText" class="fieldDescription" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="irHomepageUrl">Homepage address</label>
+                        <input id="irHomepageUrl" name="HomepageUrl" type="url" is="emby-input" maxlength="2048" />
+                        <div class="irFieldError" data-for="HomepageUrl"></div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="irUserAgent">User agent (advanced)</label>
+                        <input id="irUserAgent" name="UserAgent" type="text" is="emby-input" maxlength="300" />
+                        <div class="fieldDescription">Leave empty unless the station refuses players without a particular user agent. When set, players get the station through Jellyfin.</div>
+                        <div class="irFieldError" data-for="UserAgent"></div>
+                    </div>
+
+                    <div id="irFormError" class="irFieldError" role="alert"></div>
+
+                    <div class="irFormButtons">
+                        <button is="emby-button" type="submit" class="raised button-submit emby-button">
+                            <span>Save</span>
+                        </button>
+                        <button is="emby-button" type="button" id="irCancel" class="raised button-cancel emby-button">
+                            <span>Cancel</span>
+                        </button>
+                        <button is="emby-button" type="button" id="irRemove" class="raised button-delete emby-button irHidden">
+                            <span>Remove</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            (function () {
+                var page = document.querySelector('#InternetRadioConfigPage');
+                var state = { revision: 0, stations: [], groups: [], showAll: true, hideUnavailable: true, showNowPlaying: true, refreshing: false, checking: [], pollTimer: null, importText: null, importLabel: '', preview: null, starterText: null, filter: '', renameGroupId: null, editIndex: -1, newStation: null, results: null, countriesLoaded: false };
+                var newGroupNumber = 0;
+                var formatNames = { mp3: 'MP3', aac: 'AAC', vorbis: 'Ogg Vorbis', opus: 'Ogg Opus', hls: 'HLS' };
+
+                function $(selector) {
+                    return page.querySelector(selector);
+                }
+
+                function apiUrl() {
+                    return ApiClient.getUrl('InternetRadio/Stations');
+                }
+
+                // Same rule as the server: the last word in the address's path that names a format.
+                // A format's name, with the codec inside for HLS, such as "HLS (FLAC)".
+                function formatLabel(format, hlsCodec) {
+                    var codecNames = { aac: 'AAC', mp3: 'MP3', flac: 'FLAC' };
+                    var name = formatNames[format] || format;
+                    return format === 'hls' && codecNames[hlsCodec] ? name + ' (' + codecNames[hlsCodec] + ')' : name;
+                }
+
+                function guessFormat(url) {
+                    var path;
+                    try {
+                        path = new URL(url).pathname.toLowerCase();
+                    } catch (e) {
+                        return null;
+                    }
+
+                    if (/\.m3u8$/.test(path)) {
+                        return 'hls';
+                    }
+
+                    var words = path.split(/[\/.\-_;,+]+/).filter(function (w) { return w.length > 0; });
+                    for (var i = words.length - 1; i >= 0; i--) {
+                        switch (words[i]) {
+                            case 'mp3': case 'mpeg': return 'mp3';
+                            case 'aac': case 'aacp': case 'adts': return 'aac';
+                            case 'ogg': case 'oga': case 'vorbis': return 'vorbis';
+                            case 'opus': return 'opus';
+                        }
+                    }
+
+                    return null;
+                }
+
+                function hostOf(url) {
+                    try {
+                        return new URL(url).host;
+                    } catch (e) {
+                        return url;
+                    }
+                }
+
+                function showMessage(text) {
+                    $('#irMessage').textContent = text || '';
+                }
+
+                function iconButton(icon, title, onClick) {
+                    var button = document.createElement('button');
+                    button.type = 'button';
+                    button.setAttribute('is', 'paper-icon-button-light');
+                    button.className = 'paper-icon-button-light';
+                    button.title = title;
+                    button.setAttribute('aria-label', title);
+                    var span = document.createElement('span');
+                    span.className = 'material-icons ' + icon;
+                    span.setAttribute('aria-hidden', 'true');
+                    button.appendChild(span);
+                    button.addEventListener('click', onClick);
+                    return button;
+                }
+
+                // Says what the last stream check found, in a line under the station.
+                function isUnavailable(station) {
+                    return (station.FailedChecks || 0) >= 3;
+                }
+
+                function checkText(station, format) {
+                    if (state.checking.indexOf(station.Id) >= 0) {
+                        return 'Checking the stream…';
+                    }
+
+                    if (isUnavailable(station)) {
+                        return 'Unavailable: the last ' + station.FailedChecks + ' daily checks failed' + (station.CheckProblem ? ' (' + station.CheckProblem.replace(/\.$/, '') + ')' : '') + '. '
+                            + (state.hideUnavailable ? 'It is left out of the channel until a check works again.' : 'It stays in the channel, because Hide unavailable stations is off.');
+                    }
+
+                    if (!station.CheckedUtc || station.CheckedUtc.indexOf('0001-') === 0) {
+                        return 'Stream not checked yet. It is checked in the background, or the next time you save.';
+                    }
+
+                    if (station.CheckProblem) {
+                        var failed = 'Stream check failed: ' + station.CheckProblem + ' It is checked again the next time you save.';
+                        if (station.CheckedFormat) {
+                            failed += ' Until then it plays the stream an earlier check found.';
+                        } else if (format === 'hls') {
+                            failed += ' The station stays out of the channel until a check finds AAC, MP3 or FLAC audio in it.';
+                        } else if (!format) {
+                            failed += ' The station stays out of the channel until a check finds its stream format, or you pick one.';
+                        }
+
+                        return failed;
+                    }
+
+                    var parts = [];
+                    if (station.SampleRate) {
+                        parts.push((station.SampleRate / 1000) + ' kHz');
+                    }
+
+                    if (station.Bitrate) {
+                        parts.push(Math.round(station.Bitrate / 1000) + ' kbps');
+                    }
+
+                    if (station.Channels) {
+                        parts.push(station.Channels === 1 ? 'mono' : station.Channels === 2 ? 'stereo' : station.Channels + ' channels');
+                    }
+
+                    var text = 'Stream checked: ' + (formatNames[station.CheckedFormat] ? formatLabel(station.CheckedFormat, station.HlsCodec) : 'unknown format') + (parts.length ? ', ' + parts.join(', ') : '') + '.';
+                    if (station.CheckedFormat === 'hls') {
+                        text += ' The server converts it for every player.';
+                    }
+
+                    if (station.ResolvedUrl) {
+                        text += (station.CheckedFormat === 'hls' ? ' Plays the best variant, from ' : ' Plays the stream the playlist lists, from ') + hostOf(station.ResolvedUrl) + '.';
+                    }
+
+                    if (format && station.CheckedFormat && station.CheckedFormat !== format && format !== 'hls' && station.CheckedFormat !== 'hls') {
+                        text += ' The station is set to ' + (formatNames[format] || format) + ', so these values aren\'t used. Set Stream format to match.';
+                    }
+
+                    return text;
+                }
+
+                // Same rule as the server: the format set, else the one the check found, else the guess.
+                function effectiveFormat(station) {
+                    var found = formatNames[station.CheckedFormat] ? station.CheckedFormat : null;
+                    if (found === 'hls' || (station.Format === 'hls' && found)) {
+                        return found;
+                    }
+
+                    if (station.Format) {
+                        return station.Format;
+                    }
+
+                    return found || guessFormat(station.StreamUrl);
+                }
+
+                function groupName(groupId) {
+                    for (var i = 0; i < state.groups.length; i++) {
+                        if (state.groups[i].Id === groupId) {
+                            return state.groups[i].Name;
+                        }
+                    }
+
+                    return '';
+                }
+
+                // The stations the list shows, as indexes into the whole list, for the group
+                // picked in Show group: '' for all, '-' for stations with no group.
+                function shownIndexes() {
+                    var result = [];
+                    state.stations.forEach(function (station, index) {
+                        var group = groupName(station.GroupId) ? station.GroupId : '';
+                        if (state.filter === '' || (state.filter === '-' ? group === '' : group === state.filter)) {
+                            result.push(index);
+                        }
+                    });
+                    return result;
+                }
+
+                function fillGroupOptions(select, firstText, withNoGroup, chosen) {
+                    if (chosen === undefined) {
+                        chosen = select.value;
+                    }
+
+                    select.textContent = '';
+                    var first = document.createElement('option');
+                    first.value = '';
+                    first.textContent = firstText;
+                    select.appendChild(first);
+                    state.groups.forEach(function (group) {
+                        var option = document.createElement('option');
+                        option.value = group.Id;
+                        option.textContent = group.Name;
+                        select.appendChild(option);
+                    });
+                    if (withNoGroup) {
+                        var none = document.createElement('option');
+                        none.value = '-';
+                        none.textContent = 'No folder';
+                        select.appendChild(none);
+                    }
+
+                    select.value = chosen;
+                    if (select.value !== chosen) {
+                        select.value = '';
+                    }
+                }
+
+                function renderList() {
+                    var container = $('#irStations');
+                    container.textContent = '';
+                    $('#irEmpty').classList.toggle('irHidden', state.stations.length > 0);
+                    if (state.stations.length === 0) {
+                        describeStarter();
+                    }
+
+                    var filter = $('#irFilter');
+                    fillGroupOptions(filter, 'All folders', state.groups.length > 0, state.filter);
+                    state.filter = filter.value;
+                    filter.closest('.selectContainer').classList.toggle('irHidden', state.groups.length === 0);
+
+                    var shown = shownIndexes();
+                    shown.forEach(function (index, position) {
+                        var station = state.stations[index];
+                        var row = document.createElement('div');
+                        row.className = 'irRow' + (station.Enabled ? '' : ' irRowOff');
+
+                        var body = document.createElement('div');
+                        body.className = 'irRowBody';
+                        var name = document.createElement('div');
+                        name.className = 'irRowName';
+                        name.textContent = station.Name;
+                        var info = document.createElement('div');
+                        info.className = 'irRowInfo';
+                        var format = effectiveFormat(station);
+                        var parts = [];
+                        if (state.groups.length > 0) {
+                            parts.push(groupName(station.GroupId) || 'No folder');
+                        }
+
+                        parts.push(formatNames[format] || 'Unknown format', hostOf(station.StreamUrl));
+                        if (station.PlayThroughServer || format === 'hls') {
+                            parts.push('Through server');
+                        }
+
+                        if (!station.Enabled) {
+                            parts.push('Hidden');
+                        } else if (isUnavailable(station)) {
+                            parts.push('Unavailable');
+                        }
+
+                        if (station.Source === 'RadioBrowser') {
+                            parts.push('From Radio Browser');
+                        }
+
+                        info.textContent = parts.join(' · ');
+                        var check = document.createElement('div');
+                        check.className = 'irRowInfo';
+                        check.textContent = checkText(station, format);
+                        body.appendChild(name);
+                        body.appendChild(info);
+                        body.appendChild(check);
+                        row.appendChild(body);
+
+                        var up = iconButton('keyboard_arrow_up', 'Move up', function () { move(index, shown[position - 1]); });
+                        up.disabled = position === 0;
+                        var down = iconButton('keyboard_arrow_down', 'Move down', function () { move(index, shown[position + 1]); });
+                        down.disabled = position === shown.length - 1;
+                        row.appendChild(up);
+                        row.appendChild(down);
+                        row.appendChild(iconButton('edit', 'Edit', function () { openForm(index); }));
+                        container.appendChild(row);
+                    });
+
+                    if (state.stations.length > 0 && shown.length === 0) {
+                        var none = document.createElement('p');
+                        none.className = 'fieldDescription';
+                        none.textContent = 'No stations in this folder yet.';
+                        container.appendChild(none);
+                    }
+
+                    renderGroups();
+                }
+
+                function renderGroups() {
+                    var container = $('#irGroupList');
+                    container.textContent = '';
+                    state.groups.forEach(function (group, index) {
+                        var row = document.createElement('div');
+                        row.className = 'irRow';
+                        var body = document.createElement('div');
+                        body.className = 'irRowBody';
+                        var name = document.createElement('div');
+                        name.className = 'irRowName';
+                        name.textContent = group.Name;
+                        var info = document.createElement('div');
+                        info.className = 'irRowInfo';
+                        var count = state.stations.filter(function (s) { return s.GroupId === group.Id; }).length;
+                        info.textContent = count === 0 ? 'No stations yet, so it doesn\'t show in the channel'
+                            : count === 1 ? '1 station' : count + ' stations';
+                        body.appendChild(name);
+                        body.appendChild(info);
+                        row.appendChild(body);
+
+                        var up = iconButton('keyboard_arrow_up', 'Move up', function () { moveGroup(index, -1); });
+                        up.disabled = index === 0;
+                        var down = iconButton('keyboard_arrow_down', 'Move down', function () { moveGroup(index, 1); });
+                        down.disabled = index === state.groups.length - 1;
+                        row.appendChild(up);
+                        row.appendChild(down);
+                        row.appendChild(iconButton('edit', 'Rename', function () { startRename(group); }));
+                        row.appendChild(iconButton('delete', 'Remove', function () { removeGroup(group); }));
+                        container.appendChild(row);
+                    });
+
+                    if (state.groups.length === 0) {
+                        var none = document.createElement('p');
+                        none.className = 'fieldDescription';
+                        none.textContent = 'No folders yet. Every station is in All stations.';
+                        container.appendChild(none);
+                    }
+
+                    $('#irShowAll').checked = state.showAll;
+                    fillGroupOptions($('#irGroup'), 'No folder', false);
+                }
+
+                function load() {
+                    Dashboard.showLoadingMsg();
+                    return ApiClient.getJSON(apiUrl()).then(function (result) {
+                        takeList(result);
+                        renderList();
+                        renderResults();
+                    }, function () {
+                        showMessage('The station list could not be loaded. Reload the page to try again.');
+                    }).then(function () {
+                        Dashboard.hideLoadingMsg();
+                    });
+                }
+
+                function takeList(result) {
+                    state.revision = result.Revision;
+                    state.stations = result.Stations || [];
+                    state.groups = result.Groups || [];
+                    state.showAll = result.ShowAllStationsFolder !== false;
+                    state.hideUnavailable = result.HideUnavailableStations !== false;
+                    state.refreshing = result.Refreshing === true;
+                    state.checking = result.CheckingIds || [];
+                    $('#irHideUnavailable').checked = state.hideUnavailable;
+                    state.showNowPlaying = result.ShowNowPlaying !== false;
+                    $('#irShowNowPlaying').checked = state.showNowPlaying;
+                    $('#irRefresh').disabled = state.refreshing;
+                    if (state.refreshing) {
+                        showRefreshMessage('Checking every station now. The list updates when the check ends.');
+                    }
+                    schedulePoll();
+                }
+
+                // While stream checks run in the background, the list is read again every few
+                // seconds so each station's check line updates (SL-16).
+                function schedulePoll() {
+                    if (state.pollTimer) {
+                        clearTimeout(state.pollTimer);
+                        state.pollTimer = null;
+                    }
+
+                    if (state.checking.length === 0 && !state.refreshing) {
+                        return;
+                    }
+
+                    state.pollTimer = setTimeout(function () {
+                        state.pollTimer = null;
+                        if (!document.body.contains(page)) {
+                            return;
+                        }
+
+                        ApiClient.getJSON(apiUrl()).then(function (result) {
+                            var wasChecking = state.checking.length;
+                            var wasRefreshing = state.refreshing;
+                            takeList(result);
+                            renderList();
+                            if (wasChecking > 0 && state.checking.length === 0) {
+                                showMessage('Stream checks done.');
+                            }
+
+                            if (wasRefreshing && !state.refreshing) {
+                                showRefreshMessage(refreshDoneText());
+                            }
+                        }, function () {
+                            schedulePoll();
+                        });
+                    }, 3000);
+                }
+
+                // Saves the whole list. Resolves with true when saved, false otherwise.
+                // Groups and the All stations setting are sent too; leave them out to keep
+                // what the page has.
+                function save(stations, editedIndex, groups, showAll, hideUnavailable, showNowPlaying) {
+                    Dashboard.showLoadingMsg();
+                    return ApiClient.ajax({
+                        type: 'PUT',
+                        url: apiUrl(),
+                        data: JSON.stringify({
+                            Revision: state.revision,
+                            Stations: stations,
+                            Groups: groups || state.groups,
+                            ShowAllStationsFolder: showAll === undefined ? state.showAll : showAll,
+                            HideUnavailableStations: hideUnavailable === undefined ? state.hideUnavailable : hideUnavailable,
+                            ShowNowPlaying: showNowPlaying === undefined ? state.showNowPlaying : showNowPlaying
+                        }),
+                        contentType: 'application/json',
+                        dataType: 'json'
+                    }).then(function (result) {
+                        takeList(result);
+                        renderList();
+                        renderResults();
+                        Dashboard.hideLoadingMsg();
+                        return true;
+                    }, function (response) {
+                        Dashboard.hideLoadingMsg();
+                        var read = response && typeof response.json === 'function'
+                            ? response.json().catch(function () { return null; })
+                            : Promise.resolve(null);
+                        return read.then(function (problem) {
+                            showProblem(problem, editedIndex);
+                            return false;
+                        });
+                    });
+                }
+
+                function showProblem(problem, editedIndex) {
+                    var text = (problem && problem.Message) || 'The list could not be saved. Try again.';
+                    var formOpen = !$('#irForm').classList.contains('irHidden');
+                    var others = [];
+                    ((problem && problem.Errors) || []).forEach(function (error) {
+                        var field = formOpen && error.StationIndex === editedIndex
+                            ? $('.irFieldError[data-for="' + error.Field + '"]')
+                            : null;
+                        if (field) {
+                            field.textContent = error.Message;
+                        } else {
+                            var station = state.stations[error.StationIndex];
+                            others.push((station ? station.Name + ': ' : '') + error.Message);
+                        }
+                    });
+
+                    ((problem && problem.GroupErrors) || []).forEach(function (error) {
+                        others.push(error.Message);
+                    });
+
+                    if (others.length > 0) {
+                        text += ' ' + others.join(' ');
+                    }
+
+                    if (problem && problem.GroupErrors && problem.GroupErrors.length && !(problem.Errors && problem.Errors.length) && !formOpen) {
+                        $('#irGroupMessage').textContent = text;
+                        return;
+                    }
+
+                    if (formOpen) {
+                        $('#irFormError').textContent = text;
+                    } else {
+                        showMessage(text);
+                    }
+                }
+
+                function copyStations() {
+                    return state.stations.map(function (s) { return Object.assign({}, s); });
+                }
+
+                // Moves a station to another station's place in the whole list, so it passes
+                // that station: the next one shown above or below it.
+                function move(index, target) {
+                    if (target === undefined || target < 0 || target >= state.stations.length) {
+                        return;
+                    }
+
+                    var stations = copyStations();
+                    var moved = stations.splice(index, 1)[0];
+                    stations.splice(target, 0, moved);
+                    showMessage('');
+                    save(stations, -1).then(function (ok) {
+                        if (ok) {
+                            showMessage('Order saved.');
+                        }
+                    });
+                }
+
+                function clearFormErrors() {
+                    page.querySelectorAll('.irFieldError').forEach(function (e) { e.textContent = ''; });
+                }
+
+                // Whether the station in the form is HLS: picked as HLS, or with no format picked,
+                // an .m3u8 address or a saved check that found HLS at the same address.
+                function formIsHls() {
+                    var format = $('#irFormat').value;
+                    if (format) {
+                        return format === 'hls';
+                    }
+
+                    var url = $('#irStreamUrl').value.trim();
+                    if (guessFormat(url) === 'hls') {
+                        return true;
+                    }
+
+                    var saved = state.editIndex >= 0 ? state.stations[state.editIndex] : null;
+                    return !!(saved && saved.CheckedFormat === 'hls' && saved.StreamUrl === url);
+                }
+
+                // HLS always plays through the server, so Play through server is ticked and
+                // greyed out; leaving HLS gives back what the box said before.
+                function updatePlayThroughLock() {
+                    var box = $('#irPlayThroughServer');
+                    var hls = formIsHls();
+                    if (hls && !box.disabled) {
+                        box.setAttribute('data-own-choice', box.checked ? '1' : '0');
+                        box.checked = true;
+                        box.disabled = true;
+                    } else if (!hls && box.disabled) {
+                        box.checked = box.getAttribute('data-own-choice') === '1';
+                        box.disabled = false;
+                    }
+
+                    $('#irPlayThroughHls').classList.toggle('irHidden', !hls);
+                }
+
+                function updateFormatHint() {
+                    updatePlayThroughLock();
+                    var hint = $('#irFormatHint');
+                    var url = $('#irStreamUrl').value.trim();
+                    var guess = guessFormat(url);
+                    if ($('#irFormat').value === 'hls') {
+                        hint.textContent = 'The server converts HLS for every player, which takes a little of its processor for each listener, and plays about 20 to 30 seconds behind live.';
+                        return;
+                    }
+
+                    if ($('#irFormat').value) {
+                        hint.textContent = '';
+                        return;
+                    }
+
+                    if (!url) {
+                        hint.textContent = 'The format is guessed from words in the address, such as .mp3 or aac.';
+                    } else if (guess) {
+                        hint.textContent = 'Guessed from the address: ' + formatNames[guess] + '.';
+                    } else {
+                        hint.textContent = "The address doesn't show the format. Saving checks the stream to find it; if the check can't, pick it here.";
+                    }
+
+                    if (guess === 'hls') {
+                        hint.textContent += ' The server converts HLS for every player, which takes a little of its processor for each listener, and plays about 20 to 30 seconds behind live.';
+                    }
+                }
+
+                // Opens the stream in the form without saving, and says what the server found.
+                function testStream() {
+                    var result = $('#irTestResult');
+                    var url = $('#irStreamUrl').value.trim();
+                    $('.irFieldError[data-for="StreamUrl"]').textContent = '';
+                    if (!url) {
+                        result.textContent = 'Type a stream address first.';
+                        return Promise.resolve();
+                    }
+
+                    var button = $('#irTest');
+                    button.disabled = true;
+                    result.textContent = 'Testing the stream. This takes up to 15 seconds.';
+                    state.testToken = (state.testToken || 0) + 1;
+                    var token = state.testToken;
+                    return ApiClient.ajax({
+                        type: 'POST',
+                        url: ApiClient.getUrl('InternetRadio/Stations/Test'),
+                        data: JSON.stringify({ StreamUrl: url, UserAgent: $('#irUserAgent').value.trim() }),
+                        contentType: 'application/json',
+                        dataType: 'json'
+                    }).then(function (test) {
+                        if (token === state.testToken) {
+                            result.textContent = testText(test);
+                        }
+                    }, function (response) {
+                        var read = response && typeof response.json === 'function'
+                            ? response.json().catch(function () { return null; })
+                            : Promise.resolve(null);
+                        return read.then(function (problem) {
+                            if (token === state.testToken) {
+                                result.textContent = (problem && problem.Message) || 'The test could not run. Try again.';
+                            }
+                        });
+                    }).then(function () {
+                        button.disabled = false;
+                    });
+                }
+
+                function testText(test) {
+                    if (!test.Ok) {
+                        return 'Test failed: ' + (test.Problem || 'the server could not read the stream.');
+                    }
+
+                    var parts = [];
+                    if (test.SampleRate) {
+                        parts.push((test.SampleRate / 1000) + ' kHz');
+                    }
+
+                    if (test.Bitrate) {
+                        parts.push(Math.round(test.Bitrate / 1000) + ' kbps');
+                    }
+
+                    if (test.Channels) {
+                        parts.push(test.Channels === 1 ? 'mono' : test.Channels === 2 ? 'stereo' : test.Channels + ' channels');
+                    }
+
+                    var text = 'Test worked: ' + formatLabel(test.Format, test.HlsCodec) + (parts.length ? ', ' + parts.join(', ') : '') + '.';
+                    if (test.Format === 'hls') {
+                        text += ' The server converts it for every player.';
+                    }
+
+                    if (test.ResolvedUrl) {
+                        text += (test.Format === 'hls' ? ' It would play the best variant, from ' : ' It would play the stream the playlist lists, from ') + hostOf(test.ResolvedUrl) + '.';
+                    }
+
+                    return text;
+                }
+
+                function setValue(selector, value) {
+                    var element = $(selector);
+                    element.value = value || '';
+                    element.dispatchEvent(new Event('change'));
+                }
+
+                // The picture the station will show, beside the logo address: the logo itself, or the
+                // plugin's radio picture when there is no logo (IM-2). It follows the address as it is typed.
+                var stationPicture = null;
+                var logoPreviewTimer = null;
+                var logoPreviewToken = 0;
+
+                function loadStationPicture() {
+                    if (!stationPicture) {
+                        stationPicture = ApiClient.ajax({ type: 'GET', url: ApiClient.getUrl('InternetRadio/Images/Station') })
+                            .then(function (response) { return response.blob(); })
+                            .then(function (blob) { return URL.createObjectURL(blob); })
+                            .catch(function () { stationPicture = null; return ''; });
+                    }
+
+                    return stationPicture;
+                }
+
+                function setLogoPreview(src, faded, text) {
+                    var img = $('#irLogoPreviewImg');
+                    if (src) {
+                        img.src = src;
+                    } else {
+                        img.removeAttribute('src');
+                    }
+
+                    img.classList.toggle('irFaded', !!faded);
+                    $('#irLogoPreviewText').textContent = text;
+                }
+
+                function showStationPicture(token, faded, text) {
+                    loadStationPicture().then(function (src) {
+                        if (token === logoPreviewToken) {
+                            setLogoPreview(src, faded, text);
+                        }
+                    });
+                }
+
+                function updateLogoPreview() {
+                    clearTimeout(logoPreviewTimer);
+                    var token = ++logoPreviewToken;
+                    var url = $('#irLogoUrl').value.trim();
+                    if (!url) {
+                        showStationPicture(token, false, 'No logo, so the station shows the plugin\'s radio picture.');
+                        return;
+                    }
+
+                    if (!/^https?:\/\/\S+$/i.test(url)) {
+                        setLogoPreview('', false, 'The logo address has to start with http:// or https://.');
+                        return;
+                    }
+
+                    setLogoPreview('', false, 'Loading the logo\u2026');
+                    var probe = new Image();
+                    probe.referrerPolicy = 'no-referrer';
+                    probe.onload = function () {
+                        if (token !== logoPreviewToken) {
+                            return;
+                        }
+
+                        var w = probe.naturalWidth;
+                        var h = probe.naturalHeight;
+                        var size = w && h ? ' ' + w + ' \u00d7 ' + h + ' pixels.' : '';
+                        var small = w && h && Math.min(w, h) < 100 ? ' It\'s small, so it may look blurry in the apps.' : '';
+                        setLogoPreview(url, false, 'The station\'s logo.' + size + small);
+                    };
+                    probe.onerror = function () {
+                        if (token === logoPreviewToken) {
+                            showStationPicture(token, true, 'This address didn\'t load as a picture. Check it, or leave it empty to use the plugin\'s radio picture.');
+                        }
+                    };
+                    probe.src = url;
+                }
+
+                function scheduleLogoPreview() {
+                    clearTimeout(logoPreviewTimer);
+                    logoPreviewTimer = setTimeout(updateLogoPreview, 500);
+                }
+
+                // Opens the form for a station in the list, or for a new station when index is -1.
+                // A new station can start from a template, such as a Radio Browser result.
+                function openForm(index, template) {
+                    state.editIndex = index;
+                    state.newStation = template || null;
+                    var station = index >= 0 ? state.stations[index] : (template || null);
+                    var fromCatalogue = index < 0 && template && template.Source === 'RadioBrowser';
+                    clearFormErrors();
+                    showMessage('');
+                    $('#irFormTitle').textContent = index >= 0 ? 'Edit station' : fromCatalogue ? 'Add station from Radio Browser' : 'Add station';
+                    $('#irFormFrom').textContent = fromCatalogue
+                        ? 'Filled in from Radio Browser. Check the details and press Save. Saving checks the stream.'
+                        : '';
+                    $('#irFormFrom').classList.toggle('irHidden', !fromCatalogue);
+                    setValue('#irName', station ? station.Name : '');
+                    setValue('#irStreamUrl', station ? station.StreamUrl : '');
+                    setValue('#irFormat', station ? station.Format : '');
+                    setValue('#irDescription', station ? station.Description : '');
+                    setValue('#irGenres', station ? (station.Genres || []).join(', ') : '');
+                    setValue('#irLogoUrl', station ? station.LogoUrl : '');
+                    setValue('#irHomepageUrl', station ? station.HomepageUrl : '');
+                    setValue('#irUserAgent', station ? station.UserAgent : '');
+                    $('#irEnabled').checked = station ? station.Enabled : true;
+                    $('#irPlayThroughServer').disabled = false;
+                    $('#irPlayThroughServer').checked = station ? station.PlayThroughServer : false;
+                    var group = $('#irGroup');
+                    var groupId = station ? station.GroupId : (state.filter && state.filter !== '-' ? state.filter : '');
+                    group.value = groupName(groupId) ? groupId : '';
+                    group.dispatchEvent(new Event('change'));
+                    $('#irRemove').classList.toggle('irHidden', index < 0);
+                    state.testToken = (state.testToken || 0) + 1;
+                    $('#irTestResult').textContent = '';
+                    $('#irTest').disabled = false;
+                    updateFormatHint();
+                    $('#irListView').classList.add('irHidden');
+                    $('#irForm').classList.remove('irHidden');
+                    $('#irName').focus();
+                }
+
+                function closeForm() {
+                    state.editIndex = -1;
+                    state.newStation = null;
+                    $('#irForm').classList.add('irHidden');
+                    $('#irListView').classList.remove('irHidden');
+                }
+
+                function readForm() {
+                    var station = state.editIndex >= 0
+                        ? Object.assign({}, state.stations[state.editIndex])
+                        : {
+                            Id: '',
+                            Source: (state.newStation && state.newStation.Source) || 'Manual',
+                            SourceRef: (state.newStation && state.newStation.SourceRef) || '',
+                            GroupId: ''
+                        };
+                    station.Name = $('#irName').value.trim();
+                    station.StreamUrl = $('#irStreamUrl').value.trim();
+                    station.Format = $('#irFormat').value;
+                    station.Description = $('#irDescription').value.trim();
+                    station.Genres = $('#irGenres').value.split(',')
+                        .map(function (g) { return g.trim(); })
+                        .filter(function (g) { return g.length > 0; });
+                    station.LogoUrl = $('#irLogoUrl').value.trim();
+                    station.HomepageUrl = $('#irHomepageUrl').value.trim();
+                    station.UserAgent = $('#irUserAgent').value.trim();
+                    station.Enabled = $('#irEnabled').checked;
+                    station.PlayThroughServer = $('#irPlayThroughServer').checked;
+                    station.GroupId = $('#irGroup').value;
+                    return station;
+                }
+
+                // Find a station: the Radio Browser search (D18).
+                function catalogueUrl(name, params) {
+                    var query = Object.keys(params || {})
+                        .filter(function (k) { return params[k]; })
+                        .map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); })
+                        .join('&');
+                    return ApiClient.getUrl('InternetRadio/Catalogue/' + name) + (query ? '?' + query : '');
+                }
+
+                function showSearchMessage(text) {
+                    $('#irSearchMessage').textContent = text || '';
+                }
+
+                // Reads the server's explanation from a failed request.
+                function problemText(response, fallback) {
+                    var read = response && typeof response.json === 'function'
+                        ? response.json().catch(function () { return null; })
+                        : Promise.resolve(null);
+                    return read.then(function (problem) {
+                        return (problem && problem.Message) || fallback;
+                    });
+                }
+
+                function loadCountries() {
+                    if (state.countriesLoaded) {
+                        return;
+                    }
+
+                    ApiClient.getJSON(catalogueUrl('Countries')).then(function (countries) {
+                        state.countriesLoaded = true;
+                        var select = $('#irSearchCountry');
+                        var chosen = select.value;
+                        (countries || []).forEach(function (country) {
+                            var option = document.createElement('option');
+                            option.value = country.Code;
+                            option.textContent = country.Name;
+                            select.appendChild(option);
+                        });
+                        select.value = chosen;
+                    }, function () {
+                        // The search still works by name and tag; the list loads again next time.
+                    });
+                }
+
+                function inList(result) {
+                    var url = (result.StreamUrl || '').toLowerCase();
+                    return state.stations.some(function (s) {
+                        return (s.Source === 'RadioBrowser' && result.Uuid && s.SourceRef === result.Uuid)
+                            || (s.StreamUrl || '').toLowerCase() === url;
+                    });
+                }
+
+                function resultDetails(result) {
+                    var parts = [];
+                    if (result.Country) {
+                        parts.push(result.Country);
+                    }
+
+                    var codec = result.Codec && result.Codec.toUpperCase() !== 'UNKNOWN' ? result.Codec : 'Format not given';
+                    parts.push(codec + (result.Bitrate ? ' ' + result.Bitrate + ' kbps' : ''));
+                    if (result.Tags && result.Tags.length) {
+                        parts.push(result.Tags.join(', '));
+                    }
+
+                    return parts.join(' · ');
+                }
+
+                function logoElement(url) {
+                    if (!url) {
+                        var blank = document.createElement('div');
+                        blank.className = 'irLogo';
+                        return blank;
+                    }
+
+                    var img = document.createElement('img');
+                    img.className = 'irLogo';
+                    img.alt = '';
+                    img.loading = 'lazy';
+                    img.referrerPolicy = 'no-referrer';
+                    img.addEventListener('error', function () { img.style.visibility = 'hidden'; });
+                    img.src = url;
+                    return img;
+                }
+
+                // The station form's starting values for a Radio Browser result.
+                function templateFor(result) {
+                    var guess = guessFormat(result.StreamUrl);
+                    return {
+                        Name: result.Name,
+                        StreamUrl: result.StreamUrl,
+                        // Leave the format on "guess" when the address already shows the same one.
+                        Format: result.Format && result.Format !== guess ? result.Format : '',
+                        Genres: (result.Tags || []).slice(),
+                        LogoUrl: result.LogoUrl || '',
+                        HomepageUrl: result.HomepageUrl || '',
+                        Description: '',
+                        UserAgent: '',
+                        Enabled: true,
+                        PlayThroughServer: false,
+                        Source: 'RadioBrowser',
+                        SourceRef: result.Uuid || ''
+                    };
+                }
+
+                function renderResults() {
+                    var container = $('#irResults');
+                    container.textContent = '';
+                    var results = state.results || [];
+                    $('#irSearchClear').classList.toggle('irHidden', state.results === null);
+                    results.forEach(function (result) {
+                        var row = document.createElement('div');
+                        row.className = 'irRow';
+                        row.appendChild(logoElement(result.LogoUrl));
+
+                        var body = document.createElement('div');
+                        body.className = 'irRowBody';
+                        var name = document.createElement('div');
+                        name.className = 'irRowName';
+                        name.textContent = result.Name;
+                        var info = document.createElement('div');
+                        info.className = 'irRowInfo';
+                        info.textContent = resultDetails(result);
+                        body.appendChild(name);
+                        body.appendChild(info);
+
+                        var notes = [];
+                        if (result.NotPlayable) {
+                            notes.push(result.NotPlayable);
+                        } else if (!result.LastCheckOk) {
+                            notes.push("Radio Browser's last check of this stream failed.");
+                        }
+
+                        if (result.Hls && !result.NotPlayable) {
+                            notes.push('HLS stream: the server converts it for every player.');
+                        }
+
+                        if (inList(result)) {
+                            notes.push('Already in your list.');
+                        }
+
+                        if (notes.length) {
+                            var note = document.createElement('div');
+                            note.className = 'irNote';
+                            note.textContent = notes.join(' ');
+                            body.appendChild(note);
+                        }
+
+                        row.appendChild(body);
+
+                        var add = document.createElement('button');
+                        add.type = 'button';
+                        add.setAttribute('is', 'emby-button');
+                        add.className = 'raised emby-button irResultAdd';
+                        add.textContent = 'Add';
+                        add.title = result.NotPlayable ? result.NotPlayable : 'Add ' + result.Name;
+                        add.disabled = !!result.NotPlayable;
+                        add.addEventListener('click', function () { openForm(-1, templateFor(result)); });
+                        row.appendChild(add);
+                        container.appendChild(row);
+                    });
+                }
+
+                function search() {
+                    var params = {
+                        name: $('#irSearchName').value.trim(),
+                        countryCode: $('#irSearchCountry').value,
+                        tag: $('#irSearchTag').value.trim()
+                    };
+                    if (!params.name && !params.countryCode && !params.tag) {
+                        showSearchMessage('Enter part of a name or a tag, or pick a country.');
+                        return;
+                    }
+
+                    showSearchMessage('Searching Radio Browser...');
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getJSON(catalogueUrl('Search', params)).then(function (results) {
+                        state.results = results || [];
+                        renderResults();
+                        if (state.results.length === 0) {
+                            showSearchMessage('No stations found. Try fewer or shorter words.');
+                        } else if (state.results.length >= 50) {
+                            showSearchMessage('Showing the 50 most-voted stations found. Add a country or tag to narrow the search.');
+                        } else {
+                            showSearchMessage(state.results.length === 1 ? '1 station found.' : state.results.length + ' stations found.');
+                        }
+                    }, function (response) {
+                        return problemText(response, 'The search failed. Try again.').then(showSearchMessage);
+                    }).then(function () {
+                        Dashboard.hideLoadingMsg();
+                    });
+                }
+
+                $('#irSearch').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    search();
+                    return false;
+                });
+
+                $('#irSearchClear').addEventListener('click', function () {
+                    state.results = null;
+                    renderResults();
+                    showSearchMessage('');
+                });
+
+                // Groups.
+                function showGroupMessage(text) {
+                    $('#irGroupMessage').textContent = text || '';
+                }
+
+                function copyGroups() {
+                    return state.groups.map(function (g) { return Object.assign({}, g); });
+                }
+
+                function moveGroup(index, step) {
+                    var target = index + step;
+                    if (target < 0 || target >= state.groups.length) {
+                        return;
+                    }
+
+                    var groups = copyGroups();
+                    var moved = groups.splice(index, 1)[0];
+                    groups.splice(target, 0, moved);
+                    showGroupMessage('');
+                    save(copyStations(), -1, groups).then(function (ok) {
+                        if (ok) {
+                            showGroupMessage('Folder order saved.');
+                        }
+                    });
+                }
+
+                function startRename(group) {
+                    state.renameGroupId = group.Id;
+                    setValue('#irGroupName', group.Name);
+                    $('#irGroupName').closest('.inputContainer').querySelector('label').textContent = 'Rename ' + group.Name;
+                    $('#irGroupSave').querySelector('span').textContent = 'Rename';
+                    $('#irGroupCancel').classList.remove('irHidden');
+                    showGroupMessage('');
+                    $('#irGroupName').focus();
+                }
+
+                function endRename() {
+                    state.renameGroupId = null;
+                    setValue('#irGroupName', '');
+                    $('#irGroupName').closest('.inputContainer').querySelector('label').textContent = 'New folder';
+                    $('#irGroupSave').querySelector('span').textContent = 'Add';
+                    $('#irGroupCancel').classList.add('irHidden');
+                }
+
+                function removeGroup(group) {
+                    var count = state.stations.filter(function (s) { return s.GroupId === group.Id; }).length;
+                    var question = count === 0
+                        ? 'Remove the folder ' + group.Name + '?'
+                        : 'Remove the folder ' + group.Name + '? Its ' + (count === 1 ? 'station stays' : count + ' stations stay') + ' in the list with no folder.';
+                    Dashboard.confirm(question, 'Remove folder', function (ok) {
+                        if (!ok) {
+                            return;
+                        }
+
+                        var stations = copyStations();
+                        stations.forEach(function (s) {
+                            if (s.GroupId === group.Id) {
+                                s.GroupId = '';
+                            }
+                        });
+                        var groups = copyGroups().filter(function (g) { return g.Id !== group.Id; });
+                        save(stations, -1, groups).then(function (saved) {
+                            if (saved) {
+                                if (state.filter === group.Id) {
+                                    state.filter = '';
+                                    renderList();
+                                }
+
+                                endRename();
+                                showGroupMessage(group.Name + ' removed.');
+                            }
+                        });
+                    });
+                }
+
+                $('#irGroups').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var name = $('#irGroupName').value.trim();
+                    if (!name) {
+                        showGroupMessage('Enter a folder name.');
+                        return false;
+                    }
+
+                    var groups = copyGroups();
+                    var renaming = state.renameGroupId;
+                    if (renaming) {
+                        groups.forEach(function (g) {
+                            if (g.Id === renaming) {
+                                g.Name = name;
+                            }
+                        });
+                    } else {
+                        newGroupNumber++;
+                        groups.push({ Id: 'new-' + newGroupNumber, Name: name, SortIndex: groups.length });
+                    }
+
+                    showGroupMessage('');
+                    save(copyStations(), -1, groups).then(function (ok) {
+                        if (ok) {
+                            endRename();
+                            showGroupMessage(renaming ? 'Folder renamed to ' + name + '.' : name + ' added. Pick it as the folder in a station\'s form.');
+                        }
+                    });
+                    return false;
+                });
+
+                $('#irGroupCancel').addEventListener('click', function () {
+                    endRename();
+                    showGroupMessage('');
+                });
+
+                $('#irShowAll').addEventListener('change', function () {
+                    var showAll = $('#irShowAll').checked;
+                    showGroupMessage('');
+                    save(copyStations(), -1, null, showAll).then(function (ok) {
+                        if (ok) {
+                            showGroupMessage(showAll ? 'The All stations folder is shown.' : 'The All stations folder is hidden.');
+                        } else {
+                            $('#irShowAll').checked = state.showAll;
+                        }
+                    });
+                });
+
+                function showRefreshMessage(text) {
+                    $('#irRefreshMessage').textContent = text;
+                }
+
+                function refreshDoneText() {
+                    var enabled = state.stations.filter(function (s) { return s.Enabled; });
+                    var failed = enabled.filter(function (s) { return s.CheckProblem; }).length;
+                    var down = enabled.filter(isUnavailable).length;
+                    var text = 'Check done: ' + (enabled.length - failed) + ' of ' + enabled.length + ' stations worked.';
+                    if (down > 0) {
+                        text += ' ' + down + (down === 1 ? ' station is' : ' stations are') + ' unavailable.';
+                    }
+
+                    return text;
+                }
+
+                $('#irRefresh').addEventListener('click', function () {
+                    $('#irRefresh').disabled = true;
+                    showRefreshMessage('');
+                    ApiClient.ajax({ type: 'POST', url: ApiClient.getUrl('InternetRadio/Refresh') }).then(function () {
+                        state.refreshing = true;
+                        showRefreshMessage('Checking every station now. The list updates when the check ends.');
+                        schedulePoll();
+                    }, function () {
+                        $('#irRefresh').disabled = false;
+                        showRefreshMessage('The check could not start. Try again, or run it under Scheduled Tasks.');
+                    });
+                });
+
+                $('#irHideUnavailable').addEventListener('change', function () {
+                    var hide = $('#irHideUnavailable').checked;
+                    showRefreshMessage('');
+                    save(copyStations(), -1, null, undefined, hide).then(function (ok) {
+                        if (ok) {
+                            showRefreshMessage(hide ? 'Unavailable stations are left out of the channel.' : 'Unavailable stations stay in the channel.');
+                        } else {
+                            $('#irHideUnavailable').checked = state.hideUnavailable;
+                        }
+                    });
+                });
+
+                $('#irShowNowPlaying').addEventListener('change', function () {
+                    var show = $('#irShowNowPlaying').checked;
+                    $('#irNowPlayingMessage').textContent = '';
+                    save(copyStations(), -1, null, undefined, undefined, show).then(function (ok) {
+                        if (ok) {
+                            $('#irNowPlayingMessage').textContent = show
+                                ? 'The apps show the song. Reload the Jellyfin page in your browser to start.'
+                                : 'The apps show only the station name. Reload the Jellyfin page in your browser to stop the song display there.';
+                        } else {
+                            $('#irShowNowPlaying').checked = state.showNowPlaying;
+                        }
+                    });
+                });
+
+                // Station files: load with a preview, Add or Replace, exports (SL-7, SL-11 to SL-16).
+                var maxFileSize = 1024 * 1024;
+
+                function filesUrl(name) {
+                    return ApiClient.getUrl('InternetRadio/' + name);
+                }
+
+                function showImportMessage(text) {
+                    $('#irImportMessage').textContent = text || '';
+                }
+
+                function chosenMode() {
+                    return $('#irModeReplace').checked ? 'replace' : 'add';
+                }
+
+                function getText(url) {
+                    return ApiClient.ajax({ type: 'GET', url: url, dataType: 'text' });
+                }
+
+                function fetchStarter() {
+                    if (state.starterText) {
+                        return Promise.resolve(state.starterText);
+                    }
+
+                    return getText(filesUrl('StarterStations')).then(function (text) {
+                        state.starterText = text;
+                        return text;
+                    });
+                }
+
+                function plural(count, one, many) {
+                    return count === 1 ? '1 ' + one : count + ' ' + many;
+                }
+
+                function listNames(names) {
+                    if (names.length <= 1) {
+                        return names.join('');
+                    }
+
+                    return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+                }
+
+                // The line under Load starter stations while the list is empty (SL-12).
+                function describeStarter() {
+                    var info = $('#irEmptyStarterInfo');
+                    if (info.textContent) {
+                        return;
+                    }
+
+                    fetchStarter().then(function (text) {
+                        var file = JSON.parse(text);
+                        var stations = file.stations || [];
+                        var folders = file.folders || [];
+                        info.textContent = 'The starter list has ' + plural(stations.length, 'station', 'stations')
+                            + ' in ' + plural(folders.length, 'folder', 'folders') + ', such as '
+                            + listNames(stations.slice(0, 3).map(function (s) { return s.name; })) + '.';
+                    }).catch(function () {
+                        info.textContent = '';
+                    });
+                }
+
+                function addLine(parent, text) {
+                    var p = document.createElement('p');
+                    p.textContent = text;
+                    parent.appendChild(p);
+                    return p;
+                }
+
+                // A list that folds away, so a long file doesn't fill the page.
+                function addDetails(parent, summary, lines) {
+                    if (lines.length === 0) {
+                        return;
+                    }
+
+                    var details = document.createElement('details');
+                    var title = document.createElement('summary');
+                    title.textContent = summary;
+                    details.appendChild(title);
+                    var list = document.createElement('ul');
+                    lines.forEach(function (line) {
+                        var item = document.createElement('li');
+                        item.textContent = line;
+                        list.appendChild(item);
+                    });
+                    details.appendChild(list);
+                    parent.appendChild(details);
+                }
+
+                function stationLine(s) {
+                    return s.Folder ? s.Name + ' (' + s.Folder + ')' : s.Name;
+                }
+
+                function skippedLine(s) {
+                    return (s.Place ? s.Place.charAt(0).toUpperCase() + s.Place.slice(1) + ': ' : '') + (s.Name ? s.Name + '. ' : '') + s.Reason;
+                }
+
+                function renderPreview(p) {
+                    var body = $('#irPreviewBody');
+                    body.textContent = '';
+                    var title = document.createElement('h4');
+                    title.style.margin = '0 0 0.4em 0';
+                    title.textContent = (p.Name || state.importLabel || 'File') + ' · ' + p.Kind;
+                    body.appendChild(title);
+
+                    var replace = p.Mode === 'replace';
+                    var added = p.Added || [];
+                    var changed = p.Changed || [];
+                    var removed = p.Removed || [];
+                    var duplicates = p.Duplicates || [];
+                    var skipped = p.Skipped || [];
+                    var newFolders = p.NewFolders || [];
+                    var removedFolders = p.RemovedFolders || [];
+
+                    var parts = [];
+                    if (added.length) {
+                        parts.push('adds ' + plural(added.length, 'station', 'stations'));
+                    }
+
+                    if (replace && changed.length) {
+                        parts.push('updates ' + plural(changed.length, 'station', 'stations') + ' from the file');
+                    }
+
+                    if (replace && p.Unchanged) {
+                        parts.push('keeps ' + plural(p.Unchanged, 'station', 'stations') + ' as they are');
+                    }
+
+                    if (replace && removed.length) {
+                        parts.push('removes ' + plural(removed.length, 'station', 'stations'));
+                    }
+
+                    var nothing = parts.length === 0 && !(replace && (removedFolders.length || p.ShowAllStationsFolder !== null && p.ShowAllStationsFolder !== undefined));
+                    addLine(body, nothing
+                        ? 'Loading this file changes nothing in your list.'
+                        : 'Loading this file ' + listNames(parts) + '.');
+
+                    if (newFolders.length) {
+                        addLine(body, 'New folders: ' + newFolders.join(', ') + '.');
+                    }
+
+                    if (removedFolders.length) {
+                        addLine(body, 'Folders removed: ' + removedFolders.join(', ') + '.');
+                    }
+
+                    if (p.ShowAllStationsFolder === true) {
+                        addLine(body, 'The All stations folder will be shown.');
+                    } else if (p.ShowAllStationsFolder === false) {
+                        addLine(body, 'The All stations folder will be hidden.');
+                    }
+
+                    if (duplicates.length) {
+                        addLine(body, plural(duplicates.length, 'station is', 'stations are') + ' already in your list, so ' + (duplicates.length === 1 ? 'it is' : 'they are') + ' left out.');
+                    }
+
+                    if (skipped.length) {
+                        addLine(body, plural(skipped.length, 'entry', 'entries') + ' can\'t be loaded, so ' + (skipped.length === 1 ? 'it is' : 'they are') + ' skipped.');
+                    }
+
+                    addDetails(body, 'Stations added', added.map(stationLine));
+                    addDetails(body, 'Stations updated', replace ? changed.map(stationLine) : []);
+                    addDetails(body, 'Stations removed', replace ? removed.map(stationLine) : []);
+                    addDetails(body, 'Already in your list', duplicates.map(skippedLine));
+                    addDetails(body, 'Skipped', skipped.map(skippedLine));
+
+                    if (added.length || changed.length) {
+                        addLine(body, 'After loading, each new or changed station\'s stream is checked in the background.');
+                    }
+
+                    var apply = $('#irImportApply');
+                    apply.disabled = nothing;
+                    apply.querySelector('span').textContent = replace ? 'Replace my stations' : added.length ? 'Add ' + plural(added.length, 'station', 'stations') : 'Load';
+                    $('#irPreview').classList.remove('irHidden');
+                }
+
+                function closePreview() {
+                    state.importText = null;
+                    state.preview = null;
+                    $('#irPreview').classList.add('irHidden');
+                    $('#irPreviewBody').textContent = '';
+                    $('#irFile').value = '';
+                }
+
+                function previewImport() {
+                    if (!state.importText) {
+                        return Promise.resolve();
+                    }
+
+                    showImportMessage('');
+                    Dashboard.showLoadingMsg();
+                    return ApiClient.ajax({
+                        type: 'POST',
+                        url: filesUrl('Import'),
+                        data: JSON.stringify({ Text: state.importText, Mode: chosenMode() }),
+                        contentType: 'application/json',
+                        dataType: 'json'
+                    }).then(function (preview) {
+                        state.preview = preview;
+                        renderPreview(preview);
+                    }, function (response) {
+                        return problemText(response, 'The file could not be read. Try again.').then(function (text) {
+                            closePreview();
+                            showImportMessage(text);
+                        });
+                    }).then(function () {
+                        Dashboard.hideLoadingMsg();
+                    });
+                }
+
+                function startImport(text, label) {
+                    closeForm();
+                    state.importText = text;
+                    state.importLabel = label;
+                    return previewImport().then(function () {
+                        if (state.preview) {
+                            $('#irPreview').scrollIntoView({ block: 'nearest' });
+                        }
+                    });
+                }
+
+                function applyImport() {
+                    var p = state.preview;
+                    if (!p || !state.importText) {
+                        return;
+                    }
+
+                    var go = function () {
+                        Dashboard.showLoadingMsg();
+                        ApiClient.ajax({
+                            type: 'POST',
+                            url: filesUrl('Import/Apply'),
+                            data: JSON.stringify({ Text: state.importText, Mode: p.Mode, Revision: p.Revision }),
+                            contentType: 'application/json',
+                            dataType: 'json'
+                        }).then(function (result) {
+                            var added = (p.Added || []).length;
+                            var changed = p.Mode === 'replace' ? (p.Changed || []).length : 0;
+                            var removed = p.Mode === 'replace' ? (p.Removed || []).length : 0;
+                            closePreview();
+                            takeList(result);
+                            state.filter = '';
+                            renderList();
+                            renderResults();
+                            var done = [];
+                            if (added) {
+                                done.push('added ' + plural(added, 'station', 'stations'));
+                            }
+
+                            if (changed) {
+                                done.push('updated ' + changed);
+                            }
+
+                            if (removed) {
+                                done.push('removed ' + removed);
+                            }
+
+                            showImportMessage(done.length ? 'Loaded: ' + listNames(done) + '.' + (state.checking.length ? ' Checking the streams now.' : '') : 'Loaded.');
+                            Dashboard.hideLoadingMsg();
+                        }, function (response) {
+                            Dashboard.hideLoadingMsg();
+                            return problemText(response, 'The file could not be loaded. Try again.').then(function (text) {
+                                showImportMessage(text);
+                                if (response && response.status === 409) {
+                                    load().then(previewImport);
+                                }
+                            });
+                        });
+                    };
+
+                    var removedCount = p.Mode === 'replace' ? (p.Removed || []).length : 0;
+                    if (removedCount > 0) {
+                        Dashboard.confirm(
+                            'Replace your stations with the ones in this file? This removes ' + plural(removedCount, 'station', 'stations') + ' from your list.',
+                            'Replace my stations',
+                            function (ok) {
+                                if (ok) {
+                                    go();
+                                }
+                            });
+                    } else {
+                        go();
+                    }
+                }
+
+                function loadStarter() {
+                    showImportMessage('');
+                    fetchStarter().then(function (text) {
+                        return startImport(text, 'Starter stations');
+                    }, function () {
+                        showImportMessage('The starter stations could not be read. Reload the page to try again.');
+                    });
+                }
+
+                // Downloads go through the API client, so they carry the sign-in.
+                function download(url, fileName, type) {
+                    showImportMessage('');
+                    Dashboard.showLoadingMsg();
+                    getText(url).then(function (text) {
+                        var blob = new Blob([text], { type: type });
+                        var link = document.createElement('a');
+                        link.href = URL.createObjectURL(blob);
+                        link.download = fileName;
+                        document.body.appendChild(link);
+                        link.click();
+                        setTimeout(function () {
+                            URL.revokeObjectURL(link.href);
+                            link.remove();
+                        }, 1000);
+                    }, function () {
+                        showImportMessage('The file could not be made. Try again.');
+                    }).then(function () {
+                        Dashboard.hideLoadingMsg();
+                    });
+                }
+
+                $('#irLoadStarter').addEventListener('click', loadStarter);
+                $('#irEmptyStarter').addEventListener('click', function () {
+                    $('#irModeAdd').checked = true;
+                    loadStarter();
+                });
+                $('#irChooseFile').addEventListener('click', function () {
+                    $('#irFile').click();
+                });
+                $('#irFile').addEventListener('change', function () {
+                    var file = $('#irFile').files && $('#irFile').files[0];
+                    if (!file) {
+                        return;
+                    }
+
+                    if (file.size > maxFileSize) {
+                        closePreview();
+                        showImportMessage('The file is larger than 1 MB, so it can\'t be loaded.');
+                        return;
+                    }
+
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                        startImport(String(reader.result || ''), file.name);
+                    };
+                    reader.onerror = function () {
+                        showImportMessage('The file could not be read.');
+                    };
+                    reader.readAsText(file);
+                });
+                $('#irModeAdd').addEventListener('change', previewImport);
+                $('#irModeReplace').addEventListener('change', previewImport);
+                $('#irImportApply').addEventListener('click', applyImport);
+                $('#irImportCancel').addEventListener('click', function () {
+                    closePreview();
+                    showImportMessage('Nothing was loaded.');
+                });
+                $('#irExportStations').addEventListener('click', function () {
+                    download(filesUrl('Export?format=stations'), 'internet-radio-stations.json', 'application/json');
+                });
+                $('#irExportM3u').addEventListener('click', function () {
+                    download(filesUrl('Export?format=m3u'), 'internet-radio-stations.m3u', 'audio/x-mpegurl');
+                });
+                $('#irDownloadStarter').addEventListener('click', function () {
+                    download(filesUrl('StarterStations'), 'starter-stations.json', 'application/json');
+                });
+
+                $('#irFilter').addEventListener('change', function () {
+                    state.filter = $('#irFilter').value;
+                    showMessage('');
+                    renderList();
+                });
+
+                $('#irAdd').addEventListener('click', function () { openForm(-1); });
+                $('#irCancel').addEventListener('click', closeForm);
+                $('#irLogoUrl').addEventListener('input', scheduleLogoPreview);
+                $('#irLogoUrl').addEventListener('change', updateLogoPreview);
+                $('#irStreamUrl').addEventListener('input', function () {
+                    $('#irTestResult').textContent = '';
+                    updateFormatHint();
+                });
+                $('#irTest').addEventListener('click', testStream);
+                $('#irFormat').addEventListener('change', updateFormatHint);
+
+                $('#irRemove').addEventListener('click', function () {
+                    var index = state.editIndex;
+                    var station = state.stations[index];
+                    if (!station) {
+                        return;
+                    }
+
+                    Dashboard.confirm('Remove ' + station.Name + ' from the station list?', 'Remove station', function (ok) {
+                        if (!ok) {
+                            return;
+                        }
+
+                        var stations = copyStations();
+                        stations.splice(index, 1);
+                        save(stations, -1).then(function (saved) {
+                            if (saved) {
+                                closeForm();
+                                showMessage(station.Name + ' removed.');
+                            }
+                        });
+                    });
+                });
+
+                $('#irForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    clearFormErrors();
+                    var station = readForm();
+                    var stations = copyStations();
+                    var index = state.editIndex;
+                    if (index >= 0) {
+                        stations[index] = station;
+                    } else {
+                        stations.push(station);
+                        index = stations.length - 1;
+                    }
+
+                    var fromCatalogue = state.editIndex < 0 && station.Source === 'RadioBrowser';
+                    save(stations, index).then(function (ok) {
+                        if (ok) {
+                            closeForm();
+                            showMessage(station.Name + ' saved.');
+                            if (fromCatalogue) {
+                                // The search results sit above the list, so say it there too.
+                                showSearchMessage(station.Name + ' added to your station list.');
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+                page.addEventListener('pageshow', function () {
+                    closeForm();
+                    endRename();
+                    showMessage('');
+                    showGroupMessage('');
+                    closePreview();
+                    showImportMessage('');
+                    loadCountries();
+                    load();
+                });
+
+                page.addEventListener('pagehide', function () {
+                    if (state.pollTimer) {
+                        clearTimeout(state.pollTimer);
+                        state.pollTimer = null;
+                    }
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>

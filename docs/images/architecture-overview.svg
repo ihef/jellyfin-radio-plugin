@@ -1,0 +1,70 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 504' role='img' aria-label='Only the resolver calls stations; the channel serves Jellyfin from two stores' font-size='13' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>
+<rect width='760' height='504' fill='#ffffff'/>
+<defs><marker id='arch-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#6b7280'/></marker></defs>
+<text x='24' y='28' font-size='15' font-weight='600' fill='#111827'>Only the resolver calls stations; the channel serves Jellyfin from two stores</text>
+<g fill='none' stroke='#6b7280' stroke-width='1.25'>
+<path d='M288.0 72V58H640.0V72' marker-end='url(#arch-arrow)'/>
+<path d='M112.0 128V284' marker-end='url(#arch-arrow)'/>
+<path d='M288.0 128V164' marker-end='url(#arch-arrow)'/>
+<path d='M464.0 128V164' marker-start='url(#arch-arrow)'/>
+<path d='M640.0 128V164' marker-end='url(#arch-arrow)'/>
+<path d='M288.0 220V284' marker-end='url(#arch-arrow)'/>
+<path d='M640.0 284V220' marker-end='url(#arch-arrow)'/>
+<path d='M112.0 340V388' marker-end='url(#arch-arrow)'/>
+<path d='M288.0 388V340' marker-end='url(#arch-arrow)'/>
+<path d='M184 416H200V312H216' marker-end='url(#arch-arrow)'/>
+<path d='M464.0 340V388' marker-end='url(#arch-arrow)'/>
+<path d='M392 416H360' marker-end='url(#arch-arrow)'/>
+<path d='M536 416H744V100H712' marker-end='url(#arch-arrow)'/>
+</g>
+<rect x='40' y='72' width='144' height='56' rx='8' fill='none' stroke='#6b7280' stroke-width='1.25'/>
+<text x='112.0' y='96' text-anchor='middle' font-weight='600' fill='#111827'>Settings page</text>
+<text x='112.0' y='114' text-anchor='middle' font-size='11.5' fill='#4b5563'>Dashboard, admins</text>
+<rect x='216' y='72' width='144' height='56' rx='8' fill='none' stroke='#6b7280' stroke-width='1.25'/>
+<text x='288.0' y='96' text-anchor='middle' font-weight='600' fill='#111827'>Web and Android</text>
+<text x='288.0' y='114' text-anchor='middle' font-size='11.5' fill='#4b5563'>Jellyfin apps</text>
+<rect x='392' y='72' width='144' height='56' rx='8' fill='none' stroke='#6b7280' stroke-width='1.25'/>
+<text x='464.0' y='96' text-anchor='middle' font-weight='600' fill='#111827'>Sonos S1</text>
+<text x='464.0' y='114' text-anchor='middle' font-size='11.5' fill='#4b5563'>via DLNA plugin</text>
+<rect x='568' y='72' width='144' height='56' rx='8' fill='none' stroke='#6b7280' stroke-width='1.25'/>
+<text x='640.0' y='96' text-anchor='middle' font-weight='600' fill='#111827'>Radio stations</text>
+<text x='640.0' y='114' text-anchor='middle' font-size='11.5' fill='#4b5563'>audio streams</text>
+<rect x='216' y='164' width='496' height='56' rx='8' fill='#f3f4f6' stroke='#6b7280' stroke-width='1.25'/>
+<text x='464.0' y='188' text-anchor='middle' font-size='14' font-weight='600' fill='#111827'>Jellyfin server 10.11</text>
+<text x='464.0' y='206' text-anchor='middle' font-size='11.5' fill='#4b5563'>ChannelManager, library, playback info and stream relay</text>
+<rect x='24' y='244' width='704' height='236' rx='8' fill='none' stroke='#2563eb' stroke-width='1.25' stroke-dasharray='5 4'/>
+<text x='40' y='468' font-size='14' font-weight='600' fill='#111827'>Internet Radio plugin (one DLL)</text>
+<rect x='40' y='284' width='144' height='56' rx='8' fill='none' stroke='#6b7280' stroke-width='1.25'/>
+<text x='112.0' y='308' text-anchor='middle' font-weight='600' fill='#111827'>Admin API</text>
+<text x='112.0' y='326' text-anchor='middle' font-size='11.5' fill='#4b5563'>admins only</text>
+<rect x='216' y='284' width='144' height='56' rx='8' fill='#2563eb' fill-opacity='0.12' stroke='#2563eb' stroke-width='2'/>
+<text x='288.0' y='308' text-anchor='middle' font-weight='600' fill='#111827'>Channel</text>
+<text x='288.0' y='326' text-anchor='middle' font-size='11.5' fill='#4b5563'>folders and items</text>
+<rect x='392' y='284' width='144' height='56' rx='8' fill='none' stroke='#6b7280' stroke-width='1.25'/>
+<text x='464.0' y='308' text-anchor='middle' font-weight='600' fill='#111827'>Refresh task</text>
+<text x='464.0' y='326' text-anchor='middle' font-size='11.5' fill='#4b5563'>daily at 4:00</text>
+<rect x='568' y='284' width='144' height='56' rx='8' fill='none' stroke='#6b7280' stroke-width='1.25'/>
+<text x='640.0' y='308' text-anchor='middle' font-weight='600' fill='#111827'>Sync worker</text>
+<text x='640.0' y='326' text-anchor='middle' font-size='11.5' fill='#4b5563'>keeps items in step</text>
+<rect x='40' y='388' width='144' height='56' rx='8' fill='none' stroke='#6b7280' stroke-width='1.25'/>
+<text x='112.0' y='412' text-anchor='middle' font-weight='600' fill='#111827'>Station store</text>
+<text x='112.0' y='430' text-anchor='middle' font-size='11.5' fill='#4b5563'>configuration XML</text>
+<rect x='216' y='388' width='144' height='56' rx='8' fill='none' stroke='#6b7280' stroke-width='1.25'/>
+<text x='288.0' y='412' text-anchor='middle' font-weight='600' fill='#111827'>State store</text>
+<text x='288.0' y='430' text-anchor='middle' font-size='11.5' fill='#4b5563'>state.json</text>
+<rect x='392' y='388' width='144' height='56' rx='8' fill='none' stroke='#6b7280' stroke-width='1.25'/>
+<text x='464.0' y='412' text-anchor='middle' font-weight='600' fill='#111827'>Resolver</text>
+<text x='464.0' y='430' text-anchor='middle' font-size='11.5' fill='#4b5563'>playlists, formats</text>
+<text x='464.0' y='52' text-anchor='middle' font-size='11.5' fill='#4b5563'>direct audio</text>
+<text x='120.0' y='206' text-anchor='start' font-size='11.5' fill='#4b5563'>settings calls</text>
+<text x='296.0' y='150' text-anchor='start' font-size='11.5' fill='#4b5563'>browse, play</text>
+<text x='472.0' y='150' text-anchor='start' font-size='11.5' fill='#4b5563'>relayed audio</text>
+<text x='648.0' y='150' text-anchor='start' font-size='11.5' fill='#4b5563'>audio</text>
+<text x='296.0' y='238' text-anchor='start' font-size='11.5' fill='#4b5563'>items, play check</text>
+<text x='632.0' y='238' text-anchor='end' font-size='11.5' fill='#4b5563'>re-read, fix items</text>
+<text x='280.0' y='370' text-anchor='end' font-size='11.5' fill='#4b5563'>reads both</text>
+<text x='120.0' y='370' text-anchor='start' font-size='11.5' fill='#4b5563'>saves</text>
+<text x='472.0' y='370' text-anchor='start' font-size='11.5' fill='#4b5563'>checks</text>
+<text x='376' y='380' text-anchor='middle' font-size='11.5' fill='#4b5563'>writes</text>
+<text x='640.0' y='408' text-anchor='middle' font-size='11.5' fill='#4b5563'>resolve and check stations</text>
+</svg>

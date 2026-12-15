@@ -1,0 +1,44 @@
+---
+name: "Internet Radio"
+guid: "96564202-29e6-4535-9347-54ca73347e36"
+version: "0.8.4.6"
+targetAbi: "12.1.0.0"
+framework: "net10.0"
+overview: "Internet radio stations as a Jellyfin channel, with the song a station is playing shown in the Jellyfin apps"
+description: >
+  Internet radio stations as a Jellyfin channel. Administrators keep one
+  station list in the plugin's settings page under Dashboard > Plugins:
+  add stations by address or from a Radio Browser search, load the 26
+  starter stations, sort stations into folders, and load or export station
+  files. Every user sees the stations in the Internet Radio channel and can
+  play them in the Jellyfin apps or cast them to a Sonos or other DLNA
+  speaker. MP3, AAC and HLS streams and playlist addresses play; the Jellyfin
+  web and Android apps show the song a station is playing.
+category: "Channel"
+owner: "ihef"
+artifacts:
+- "Jellyfin.Plugin.InternetRadio.dll"
+changelog: >
+  0.8.4.6: No change to how the plugin works. First build published for testers on GitHub, with a plugin repository address to install and update from Dashboard > Plugins. The plugin's card names ihef as its owner.
+  0.8.4.5: In the Jellyfin Roku app, AAC stations now play (the server sends them to the Roku the way it sends through-server stations), and the player shows the station's own logo instead of its folder's picture.
+  0.8.4.4: Works better with the Jellyfin Roku and Android TV apps. On Roku, opening Internet Radio shows All stations and the folders, as the other apps do, instead of one long list with every station twice. In the Android TV and Fire TV app, stations play through the server; before, that app played no station at all.
+  0.8.4.3: The starter list has logos that load for FIP, KCRW, 101 Smooth Jazz, BBC World Service and France Inter, which showed the radio picture before, and no longer has Ambient Sleeping Pill: 26 stations in 7 folders. Stations already saved keep their logos; load the starter stations with Replace my stations to get the new ones.
+  0.8.4.1: The Jellyfin web and Android apps show the song and artist a station is playing, as the title and as "Artist · Station", also while they control a Sonos or other DLNA speaker. The song comes from the stream's own song titles or, for Radio France and SomaFM stations, from the station's website; adverts and station announcements are left out. Stations that send no song info keep showing their name. A new setting, Show the song in the Jellyfin apps (on by default), turns it off. Replaces the separate Internet Radio Now Playing test plugin, which should be removed.
+  0.8.3.0: HLS stations with FLAC audio, such as SomaFM Groove Salad's FLAC stream, can be added from the search or by address; the server converts them like other HLS (AAC to the apps, FLAC to Sonos). Where an HLS address lists AAC or MP3 beside FLAC, the plugin plays the AAC or MP3. In the station form, Play through server is ticked and greyed out for an HLS station, since HLS always plays through the server. The stream check now names the audio inside an HLS stream, such as HLS (FLAC).
+  0.8.2.0: The station form shows the picture the station will have, beside the logo address: the logo as you type its address, or the plugin's radio picture when there is no logo. It says when a logo address doesn't load as a picture, and the logo's size in pixels when it does.
+  0.8.1.0: HLS stations that Radio Browser lists with the codec MP4, such as SomaFM Groove Salad's AAC streams, can now be added from the search. The check on save no longer refuses an HLS stream whose playlist names its audio in an unfamiliar way; it reads the stream to find out. FLAC, Opus and other audio the plugin can't play are still refused.
+  0.8.0.0: HLS stations (.m3u8) play, converted by the server for every player; the stream check picks the best variant and refuses HLS that isn't AAC or MP3 or is DRM-protected. A playlist address (PLS, M3U, ASX, XSPF) plays the stream it lists. A Test button in the station form checks an address without saving. A daily task, Refresh internet radio stations (4 AM, or Check all stations now on the settings page), checks every station; three failures in a row mark a station unavailable, and Hide unavailable stations (on by default) leaves it out of the channel until a check works again. Pressing play checks a station again in the background when its last check is more than 30 minutes old. A failed check keeps the stream values an earlier check found. Station files and Radio Browser now take HLS and playlist addresses.
+  0.7.0.0: Station files. Load starter stations adds the 27 stations that come with the plugin, in 7 folders. Choose file loads a station file, M3U or PLS playlist, with a preview of what it adds, and Add to my stations or Replace my stations. Export station file and Export M3U save the list. Loaded stations have their streams checked in the background, and the list shows Checking until each check ends. A station whose address doesn't show the format can now be saved when the stream check finds it.
+  0.6.2.0: The settings page calls station groups folders, the same word the apps use: the Folders section, the Folder list in the station form and the Show folder list. Nothing else changes; stations stay in their folders.
+  0.6.1.0: Includes the 0.5.1.0 fix. When a station is cast to a Sonos or another DLNA speaker and paused, pressing play in the app starts the station again from now.
+  0.6.0.0: Groups. Administrators make station groups on the settings page and pick a group for each station; the channel shows an All stations folder first (a setting can hide it) and a folder for each group that has stations. The Latest Internet Radio row on Home lists the newest stations.
+  0.5.1.0: When a station is cast to a Sonos or another DLNA speaker and paused, pressing play in the app starts the station again from now. Before, the speaker couldn't carry on a paused live stream, stopped, and the app's player bar went away.
+  0.5.0.0: Find a station on the settings page searches Radio Browser by name, country or tag. Add on a result fills in the station form with its name, stream address, format, logo, homepage and tags; Save checks the stream as before. Stations the plugin can't play yet, such as HLS, are marked and can't be added.
+  0.4.4.0: Saving a station now checks its stream and records the sample rate, bitrate and channels. With these known, Sonos and other DLNA speakers take AAC and MP3 stations as they are instead of getting them converted to FLAC. The station list shows what each check found.
+  0.4.3.0: The plugin's card in Dashboard > Plugins shows the Internet Radio picture instead of a puzzle piece.
+  0.4.2.0: Fixes Play through server stations in the Android app for real. The app starts audio with a different server request than 0.4.1.0 covered; that request now also gets a plain stream instead of HLS.
+  0.4.1.0: Fixes stations set to Play through server failing in the web and Android apps with a fatal player error. The apps now get those stations as a plain stream from the server instead of HLS, which Jellyfin 12.4 can't serve for a live audio stream.
+  0.4.0.0: Stage 1 of version 1. A settings page to add, edit, remove and reorder stations, with Play through server, stream format, genres, logo, homepage and user agent per station. Saving updates the channel within seconds. Stations from 0.1.0.0 to 0.3.0.0 become the starting list; a new install starts empty.
+  0.3.0.0: Four different stations, so each sounds different on the speaker. FIP (AAC) stays as it was; an unchanged FIP list saved by 0.1.0.0 or 0.2.0.0 is replaced.
+  0.2.0.0: Targets Jellyfin 12.1 and later (built for 12.4). Leaves the stream id to the server, which 12.x needs.
+  0.1.0.0: Sonos test prototype with two fixed stations.

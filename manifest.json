@@ -1,0 +1,12 @@
+[
+  {
+    "guid": "96564202-29e6-4535-9347-54ca73347e36",
+    "name": "Internet Radio",
+    "overview": "Internet radio stations as a Jellyfin channel, with the song a station is playing shown in the Jellyfin apps",
+    "description": "Internet radio stations as a Jellyfin channel. Administrators keep one station list in the plugin's settings page under Dashboard > Plugins: add stations by address or from a Radio Browser search, load the 26 starter stations, sort stations into folders, and load or export station files. Every user sees the stations in the Internet Radio channel and can play them in the Jellyfin apps or cast them to a Sonos or other DLNA speaker. MP3, AAC and HLS streams and playlist addresses play; the Jellyfin web and Android apps show the song a station is playing.",
+    "owner": "ihef",
+    "category": "Channel",
+    "imageUrl": "https://raw.githubusercontent.com/ihef/jellyfin-radio-plugin/main/Jellyfin.Plugin.InternetRadio/Images/channel.png",
+    "versions": []
+  }
+]

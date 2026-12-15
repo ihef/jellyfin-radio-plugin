@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Internet Radio Now Playing (test)</title>
+</head>
+<body>
+    <div id="IrNowPlayingPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-button,emby-select">
+        <style>
+            #IrNowPlayingPage .npRow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; padding: 0.6em 0; border-bottom: 1px solid rgba(128, 128, 128, 0.3); }
+            #IrNowPlayingPage .npName { flex: 1 1 14em; min-width: 0; font-weight: 500; }
+            #IrNowPlayingPage .npName small { display: block; font-weight: normal; opacity: 0.6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            #IrNowPlayingPage .npSong { flex: 3 1 22em; min-width: 0; }
+            #IrNowPlayingPage .npSong .npMain { font-weight: 500; }
+            #IrNowPlayingPage .npSong .npInfo { opacity: 0.7; font-size: 0.85em; word-break: break-word; }
+            #IrNowPlayingPage .npProblem { color: #ff9f6b; }
+            #IrNowPlayingPage select.npPattern { width: 13em; }
+            #IrNowPlayingPage .npRow button { margin: 0; min-width: 0; }
+            #IrNowPlayingPage .npButtons { display: flex; gap: 0.5em; flex-wrap: wrap; margin: 0.5em 0 1em; }
+            #IrNowPlayingPage .npButtons button { margin: 0; }
+        </style>
+        <div data-role="content">
+            <div class="content-primary">
+                <h2>Internet Radio Now Playing (test)</h2>
+                <p>Reads what each station is playing, the way the finished plugin would: from Radio France's address for FIP, France Inter and France Info, and from the song titles inside the stream for the others. Nothing here changes your stations.</p>
+
+                <h3>Playing now</h3>
+                <p class="fieldDescription">Every app or speaker playing an Internet Radio station, with its song. Refreshes every 20 seconds while this page is open.</p>
+                <div id="npPlaying"></div>
+
+                <h3>Your stations</h3>
+                <p class="fieldDescription">Read shows the current song for one station. The title pattern says how the station writes artist and title; Auto uses the plugin's choice for that station.</p>
+                <div class="npButtons">
+                    <button is="emby-button" type="button" class="raised button-submit" id="npReadAll"><span>Read all</span></button>
+                </div>
+                <div id="npStations"></div>
+            </div>
+        </div>
+        <script type="text/javascript">
+            (function () {
+                var page = document.querySelector('#IrNowPlayingPage');
+                var patterns = [
+                    ['Auto', 'Auto'],
+                    ['ArtistTitle', 'Artist - Title'],
+                    ['TitleArtist', 'Title - Artist'],
+                    ['TitleArtistHyphen', 'Title-Artist'],
+                    ['TitleArtistAlbumHyphen', 'Title-Artist-Album'],
+                    ['QuotedTitleByArtist', '"Title" by Artist on Show'],
+                    ['TitleByArtist', 'Title by Artist - ...'],
+                    ['ShowName', 'Show name only'],
+                    ['AsIs', 'Show the text as is'],
+                    ['Ignore', 'Ignore (station name only)']
+                ];
+                var playingTimer = null;
+
+                function esc(s) {
+                    var d = document.createElement('div');
+                    d.textContent = s == null ? '' : String(s);
+                    return d.innerHTML;
+                }
+
+                function describe(song) {
+                    if (!song) {
+                        return '<div class="npInfo">Not read yet</div>';
+                    }
+                    var main;
+                    if (song.Title || song.Artist) {
+                        main = esc(song.Artist || '?') + ' – ' + esc(song.Title || '?');
+                        if (song.Album) { main += ' <span class="npInfo">(' + esc(song.Album) + ')</span>'; }
+                    } else if (song.Show) {
+                        main = 'Show: ' + esc(song.Show);
+                    } else {
+                        main = '<span class="npProblem">' + esc(song.Problem || 'No song (the station sends only its name)') + '</span>';
+                    }
+                    var info = [];
+                    if (song.Show && (song.Title || song.Artist)) { info.push('show: ' + esc(song.Show)); }
+                    info.push(esc(song.Source) + (song.Pattern ? ', ' + esc(song.Pattern) : ''));
+                    if (song.Raw) { info.push('sent: ' + esc(song.Raw)); }
+                    if (song.AdvertsSkipped) { info.push(song.AdvertsSkipped + ' ad block(s) skipped'); }
+                    if (song.CoverUrl) { info.push('<a href="' + esc(song.CoverUrl) + '" target="_blank" rel="noopener">cover</a>'); }
+                    info.push((song.Cached ? 'kept from ' : 'read ') + new Date(song.ReadUtc).toLocaleTimeString() + ' in ' + song.ElapsedMs + ' ms');
+                    return '<div class="npMain">' + main + '</div><div class="npInfo">' + info.join(' · ') + '</div>';
+                }
+
+                function readSong(url, name, userAgent, pattern, fresh) {
+                    var q = 'url=' + encodeURIComponent(url) + '&name=' + encodeURIComponent(name || '')
+                        + '&pattern=' + encodeURIComponent(pattern || 'Auto') + (fresh ? '&fresh=true' : '');
+                    if (userAgent) { q += '&userAgent=' + encodeURIComponent(userAgent); }
+                    return ApiClient.ajax({ type: 'GET', url: ApiClient.getUrl('InternetRadioNowPlaying/Song') + '?' + q, dataType: 'json' });
+                }
+
+                function loadPlaying() {
+                    var box = page.querySelector('#npPlaying');
+                    ApiClient.ajax({ type: 'GET', url: ApiClient.getUrl('InternetRadioNowPlaying/Playing'), dataType: 'json' }).then(function (list) {
+                        if (!list || !list.length) {
+                            box.innerHTML = '<p class="fieldDescription">No app or speaker is playing a station.</p>';
+                            return;
+                        }
+                        var row = function (p) {
+                            var song;
+                            if (!p.StreamUrl) {
+                                song = '<div class="npProblem">No stream address found</div>';
+                            } else if (p.IsStale) {
+                                song = '<div class="npInfo">No report for ' + p.SecondsSinceReport + ' seconds, so it has probably stopped. Jellyfin drops it after 5 minutes.</div>';
+                            } else if (p.IsPaused) {
+                                song = '<div class="npInfo">Paused</div>';
+                            } else {
+                                song = describe(p.Song);
+                            }
+
+                            return '<div class="npRow"><div class="npName">' + esc(p.Station)
+                                + '<small>' + esc(p.Device) + ' · ' + esc(p.Client) + ' · ' + esc(p.User)
+                                + ' · last report ' + p.SecondsSinceReport + ' s ago</small></div>'
+                                + '<div class="npSong">' + song + '</div></div>';
+                        };
+                        var live = list.filter(function (p) { return !p.IsStale; });
+                        var stale = list.filter(function (p) { return p.IsStale; });
+                        var html = live.length ? live.map(row).join('') : '<p class="fieldDescription">No app or speaker is playing a station.</p>';
+                        if (stale.length) {
+                            html += '<p class="fieldDescription" style="margin-top:1em;">Probably stopped (no report for over a minute):</p>' + stale.map(row).join('');
+                        }
+
+                        box.innerHTML = html;
+                    }, function () {
+                        box.innerHTML = '<p class="npProblem">Couldn’t read the playing list.</p>';
+                    });
+                }
+
+                function stationRow(st, i) {
+                    var url = st.ResolvedUrl || st.StreamUrl;
+                    var options = patterns.map(function (p) { return '<option value="' + p[0] + '">' + esc(p[1]) + '</option>'; }).join('');
+                    return '<div class="npRow" data-index="' + i + '">'
+                        + '<div class="npName">' + esc(st.Name) + '<small>' + esc(url) + '</small></div>'
+                        + '<select is="emby-select" class="npPattern" aria-label="Title pattern">' + options + '</select>'
+                        + '<button is="emby-button" type="button" class="raised npRead"><span>Read</span></button>'
+                        + '<div class="npSong">' + describe(null) + '</div></div>';
+                }
+
+                var stations = [];
+
+                function readRow(row) {
+                    var st = stations[Number(row.getAttribute('data-index'))];
+                    var out = row.querySelector('.npSong');
+                    out.innerHTML = '<div class="npInfo">Reading…</div>';
+                    return readSong(st.ResolvedUrl || st.StreamUrl, st.Name, st.UserAgent, row.querySelector('.npPattern').value, true).then(function (song) {
+                        out.innerHTML = describe(song);
+                    }, function () {
+                        out.innerHTML = '<div class="npProblem">The server couldn’t read this station.</div>';
+                    });
+                }
+
+                function loadStations() {
+                    var box = page.querySelector('#npStations');
+                    ApiClient.ajax({ type: 'GET', url: ApiClient.getUrl('InternetRadio/Stations'), dataType: 'json' }).then(function (dto) {
+                        stations = ((dto && dto.Stations) || []).filter(function (s) { return s && (s.ResolvedUrl || s.StreamUrl); });
+                        if (!stations.length) {
+                            box.innerHTML = '<p class="fieldDescription">No stations yet. Add some in the Internet Radio plugin.</p>';
+                            return;
+                        }
+                        box.innerHTML = stations.map(stationRow).join('');
+                    }, function () {
+                        box.innerHTML = '<p class="npProblem">Couldn’t load the station list. Is the Internet Radio plugin installed?</p>';
+                    });
+                }
+
+                page.addEventListener('click', function (e) {
+                    var read = e.target.closest('.npRead');
+                    if (read) {
+                        readRow(read.closest('.npRow'));
+                    }
+                    if (e.target.closest('#npReadAll')) {
+                        // Four at a time, so a slow station doesn't hold up the rest.
+                        var rows = Array.prototype.slice.call(page.querySelectorAll('#npStations .npRow'));
+                        var next = function () {
+                            var row = rows.shift();
+                            return row ? readRow(row).then(next, next) : null;
+                        };
+                        for (var k = 0; k < 4; k++) { next(); }
+                    }
+                });
+
+                page.addEventListener('pageshow', function () {
+                    loadStations();
+                    loadPlaying();
+                    clearInterval(playingTimer);
+                    playingTimer = setInterval(loadPlaying, 20000);
+                });
+
+                page.addEventListener('pagehide', function () {
+                    clearInterval(playingTimer);
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>

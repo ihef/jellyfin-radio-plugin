@@ -7,6 +7,15 @@
     "owner": "ihef",
     "category": "Channel",
     "imageUrl": "https://raw.githubusercontent.com/ihef/jellyfin-radio-plugin/main/Jellyfin.Plugin.InternetRadio/Images/channel.png",
-    "versions": []
+    "versions": [
+      {
+        "version": "0.8.4.6",
+        "changelog": "0.8.4.6: No change to how the plugin works. First build published for testers on GitHub, with a plugin repository address to install and update from Dashboard > Plugins. The plugin's card names ihef as its owner.",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/ihef/jellyfin-radio-plugin/releases/download/v0.8.4.6/InternetRadio_0.8.4.6.zip",
+        "checksum": "9f9e3f22ee1fbffaba384a523725c1a0",
+        "timestamp": "2026-12-16T00:06:41Z"
+      }
+    ]
   }
 ]

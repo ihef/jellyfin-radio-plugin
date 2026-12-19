@@ -12,7 +12,7 @@ except where it says tested.
 | App | Browsing | Playing | Plugin fix |
 |---|---|---|---|
 | Web, Jellyfin Desktop / Media Player, Android phone, iOS (official app) | Fine | Fine | Not needed |
-| Roku 3.2.5 | Top level showed every folder and station, stations in folders twice; station tiles show no logo | MP3 stations played, AAC stations didn't (Ira's TV, 0.8.4.4) | 0.8.4.4 fixes the list; 0.8.4.5 fixes AAC playback and the player's picture; tile logos need a Roku app fix |
+| Roku 3.2.5 | Top level showed every folder and station, stations in folders twice; station tiles show no logo | MP3 stations played, AAC stations didn't (the project owner's TV, 0.8.4.4) | 0.8.4.4 fixes the list; 0.8.4.5 fixes AAC playback and the player's picture; tile logos need a Roku app fix |
 | Android TV / Fire TV 0.20.x | Fine | No station plays at all | 0.8.4.4 makes stations play through the server |
 | Swiftfin (iOS/tvOS) | Channel probably empty | n/a | Not fixable in the plugin |
 | Kodi, JellyCon add-on | Fine | Direct and through-server should play; HLS may fail | None yet |
@@ -55,7 +55,7 @@ stream (`/Audio/<id>/stream?static=true`) and tells the Roku player the format b
 `aac`. For through-server and HLS stations it asks the server to convert, and the server sends
 plain AAC (ADTS) with no format name, so the Roku player works it out itself.
 
-Ira's results on a TCL Roku TV with 0.8.4.4 and the starter stations (2026-12-15): every MP3
+The project owner's results on a TCL Roku TV with 0.8.4.4 and the starter stations (2026-12-15): every MP3
 station played, direct (Groove Salad, Drone Zone, Secret Agent, WFMU) and through the server
 (WERS). Every AAC direct station failed (FIP, Radio Paradise, KEXP, KCRW). So the Roku player takes
 `mp3` as a format name but not `aac`, and plays AAC fine when the server sends it unnamed.

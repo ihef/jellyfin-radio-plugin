@@ -10,7 +10,7 @@ namespace Jellyfin.Plugin.InternetRadioNowPlaying;
 
 /// <summary>
 /// Test plugin: reads the current song of Internet Radio stations (Radio France API or the stream's
-/// ICY titles) and shows it on a test page. See docs/dev-notes/song-data-sources.md.
+/// ICY titles) and shows it on a test page.
 /// </summary>
 public class Plugin : BasePlugin<BasePluginConfiguration>, IHasWebPages
 {

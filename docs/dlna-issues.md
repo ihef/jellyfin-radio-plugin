@@ -12,7 +12,7 @@ Setup for all of them: Jellyfin server 12.4 on Ubuntu, DLNA plugin 14.0.0.0, the
 
 ## 1. Disconnect leaves a DLNA speaker playing
 
-**What happens:** cast something to a Sonos S1 from the Android app (Play On), then tap Disconnect without stopping first. The Sonos keeps playing, and playback doesn't move back to the phone. Pressing Stop before Disconnect stops the Sonos. Seen by Ira on December 12, 2026, with internet radio stations, but nothing in the code is specific to radio, so any music cast over DLNA should behave the same.
+**What happens:** cast something to a Sonos S1 from the Android app (Play On), then tap Disconnect without stopping first. The Sonos keeps playing, and playback doesn't move back to the phone. Pressing Stop before Disconnect stops the Sonos. Seen by the project owner on December 12, 2026, with internet radio stations, but nothing in the code is specific to radio, so any music cast over DLNA should behave the same.
 
 **What you'd expect:** Disconnect asks whether to stop playback on the speaker, as it already does for Chromecast ("end the session on …?"), or simply stops it.
 
@@ -33,7 +33,7 @@ Setup for all of them: Jellyfin server 12.4 on Ubuntu, DLNA plugin 14.0.0.0, the
 
 ## 2. Sonos shows the stream address instead of the station name
 
-**What happens:** casting FIP (AAC) from the Android app to a Sonos S1, the app shows "FIP (AAC)" but the Sonos app shows "stream.flac?DeviceProfileId=9490…", the file name of the stream address. Seen by Ira on December 12, 2026.
+**What happens:** casting FIP (AAC) from the Android app to a Sonos S1, the app shows "FIP (AAC)" but the Sonos app shows "stream.flac?DeviceProfileId=9490…", the file name of the stream address. Seen by the project owner on December 12, 2026.
 
 **What you'd expect:** the Sonos shows the item's name, as the Jellyfin app does.
 
@@ -47,7 +47,7 @@ Setup for all of them: Jellyfin server 12.4 on Ubuntu, DLNA plugin 14.0.0.0, the
 
 **Where a fix would go:** in the DLNA plugin. For a live item (one with no run time) cast to a Sonos, it could send the broadcast class, and possibly the Sonos radio form of the address, so the speaker shows the name. This needs a test on a real Sonos S1 before it's raised, to show which of the two changes makes the name appear.
 
-**Also seen:** the address ends in stream.flac, so the server converts FIP to FLAC when casting from the app, although FIP is set to pass through. The Sonos profile's AAC rule (Profiles/Xml/Sonos.xml) requires the sample rate, channels and bitrate to be known, which a radio station may not report. That one is for the Internet Radio plugin to check first, not the DLNA plugin. Checked December 12: that is the cause. With the sample rate and bitrate filled in, FIP, SomaFM Secret Agent and a local MP3 station passed straight through in a test with the Sonos profile, so the fix belongs in the Internet Radio plugin and isn't one to raise with the DLNA project. Stations set to Play through server still reach the Sonos as FLAC, the profile's only conversion. Fixed in Internet Radio 0.4.4.0, which checks each stream when a station is saved. Ira confirmed it on December 12: with 0.4.4.0 the Sonos app shows "stream.aac?DeviceProfileId=…" for FIP, so FIP now passes through as AAC. The Sonos still shows the address rather than the station name, so this issue stands.
+**Also seen:** the address ends in stream.flac, so the server converts FIP to FLAC when casting from the app, although FIP is set to pass through. The Sonos profile's AAC rule (Profiles/Xml/Sonos.xml) requires the sample rate, channels and bitrate to be known, which a radio station may not report. That one is for the Internet Radio plugin to check first, not the DLNA plugin. Checked December 12: that is the cause. With the sample rate and bitrate filled in, FIP, SomaFM Secret Agent and a local MP3 station passed straight through in a test with the Sonos profile, so the fix belongs in the Internet Radio plugin and isn't one to raise with the DLNA project. Stations set to Play through server still reach the Sonos as FLAC, the profile's only conversion. Fixed in Internet Radio 0.4.4.0, which checks each stream when a station is saved. The project owner confirmed it on December 12: with 0.4.4.0 the Sonos app shows "stream.aac?DeviceProfileId=…" for FIP, so FIP now passes through as AAC. The Sonos still shows the address rather than the station name, so this issue stands.
 
 ## 3. Show the current artist and song on the Sonos
 
@@ -59,7 +59,7 @@ Setup for all of them: Jellyfin server 12.4 on Ubuntu, DLNA plugin 14.0.0.0, the
 
 ## 4. Play after Pause doesn't resume a live stream on a Sonos
 
-**What happens:** cast an internet radio station to a Sonos S1 from the Android app, press pause on the player bar at the bottom, then press play there. For a station that passes straight through (FIP, AAC), nothing plays for about 10 seconds and then the player bar goes away. For a station played through the server (Groove Salad, converted to FLAC), the bar goes away at once. Pressing play under the station's picture starts it again. Pause and play work when not casting. Seen by Ira on December 12, 2026.
+**What happens:** cast an internet radio station to a Sonos S1 from the Android app, press pause on the player bar at the bottom, then press play there. For a station that passes straight through (FIP, AAC), nothing plays for about 10 seconds and then the player bar goes away. For a station played through the server (Groove Salad, converted to FLAC), the bar goes away at once. Pressing play under the station's picture starts it again. Pause and play work when not casting. Seen by the project owner on December 12, 2026.
 
 **What you'd expect:** play carries on with the station, live from now.
 
@@ -69,10 +69,10 @@ Setup for all of them: Jellyfin server 12.4 on Ubuntu, DLNA plugin 14.0.0.0, the
 - When the speaker then reports STOPPED, the plugin's poll (Device.cs, TimerCallback) clears the media info and reports playback stopped, and the app removes the player bar.
 - The stream is sent as an ordinary track (object.item.audioItem.musicTrack, as in item 2), so the speaker is asked to carry on a track it can't seek in: the server answers with Accept-Ranges none and DLNA.ORG_OP=00.
 
-**Checked on the server side, with a stand-in for the speaker on a Jellyfin 12.4 test server:** a renderer that keeps the paused connection open and reads on after Play gets the stream for both kinds of station. A renderer that drops the connection on pause and asks again, with or without a Range header, gets a 200 and the live stream for both. So the server doesn't refuse the speaker. A renderer that gives up after Play reproduces exactly what Ira sees. What the real Sonos asks for on resume wasn't captured, so the speaker's side is inferred.
+**Checked on the server side, with a stand-in for the speaker on a Jellyfin 12.4 test server:** a renderer that keeps the paused connection open and reads on after Play gets the stream for both kinds of station. A renderer that drops the connection on pause and asks again, with or without a Range header, gets a 200 and the live stream for both. So the server doesn't refuse the speaker. A renderer that gives up after Play reproduces exactly what the project owner sees. What the real Sonos asks for on resume wasn't captured, so the speaker's side is inferred.
 
 **Where a fix would go:** in the DLNA plugin. For a live item (no run time), Play after Pause could send the item again (SetAVTransportURI, then Play) rather than a bare Play. Marking live streams as radio for a Sonos (item 2's audioBroadcast class or x-rincon-mp3radio: address) may also make the Sonos treat pause as a stop and play as a fresh start, which a test on a real Sonos would show.
 
-**Workaround:** Internet Radio 0.5.1.0 catches play after pause for a station on a DLNA speaker and starts the station again from now, so the bar stays. Before it starts a station played through the server, it ends the old conversion so the speaker doesn't get stale audio. Ira confirmed on a real Sonos S1 on December 12, 2026, that play after pause works with 0.5.1.0, and still does in 0.6.1.0. The DLNA plugin fix is still worth raising, since other channels and live items have the same problem.
+**Workaround:** Internet Radio 0.5.1.0 catches play after pause for a station on a DLNA speaker and starts the station again from now, so the bar stays. Before it starts a station played through the server, it ends the old conversion so the speaker doesn't get stale audio. The project owner confirmed on a real Sonos S1 on December 12, 2026, that play after pause works with 0.5.1.0, and still does in 0.6.1.0. The DLNA plugin fix is still worth raising, since other channels and live items have the same problem.
 
 **Not checked yet:** the play button in the Sonos app itself, which talks to the speaker directly and doesn't go through Jellyfin.

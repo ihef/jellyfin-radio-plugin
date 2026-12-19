@@ -11,6 +11,7 @@ A Jellyfin plugin that adds internet radio stations to your server as a channel.
 - **Folders.** Sort stations into folders. An All stations folder comes first, and Home shows the newest stations.
 - **Most stream types.** MP3 and AAC streams, HLS (.m3u8) streams and playlist addresses (PLS, M3U, ASX, XSPF).
 - **Song titles.** The Jellyfin web and Android apps show the artist and song a station is playing, also while they control a Sonos.
+- **Cast player kept up to date.** While a Jellyfin web, Android or iPad app controls a speaker, its player checks with the server every 10 seconds and when the app comes back to the front, so it catches up if it stopped getting updates.
 - **Daily check.** Every station is checked each day at 4 AM. A station that fails three days in a row is hidden until it works again.
 
 ## Requirements
@@ -73,7 +74,7 @@ More detail is in [docs/client-compatibility.md](docs/client-compatibility.md).
 
 So you know what to expect from it as an administrator:
 
-- **Adds one script to the Jellyfin web client** as the server sends it, to show the song in the web and Android apps. The files on disk aren't changed, and removing the plugin removes the script. Unticking **Show the song in the Jellyfin apps** on the settings page turns off the song display and the script.
+- **Adds one script to the Jellyfin web client** as the server sends it, to show the song in the web and Android apps and to keep the player up to date while casting. The files on disk aren't changed, and removing the plugin removes the script. Unticking **Show the song in the Jellyfin apps** on the settings page turns off the song display, the cast player check and the script.
 - **Contacts these services:** the stations themselves; Radio Browser, when an administrator searches; and Radio France and SomaFM, for the song on their stations. Radio France's song address is one that other open-source radio players use; it isn't a documented public service.
 - **Runs a scheduled task**, Refresh internet radio stations, every day at 4 AM. You can change the time under Dashboard > Scheduled Tasks.
 - **Stores** the station list in the plugin's own configuration folder.
@@ -97,7 +98,7 @@ Station names, streams and logos belong to the stations. The plugin links to eac
 
 ## How this was built
 
-The plugin was written with Claude, Anthropic's AI assistant, and is reviewed and tested by the project owner on a real Jellyfin server with Sonos speakers. The specs and test notes are in [docs/](docs/README.md).
+The plugin was written with Claude, Anthropic's AI assistant, and is reviewed and tested by the project owner on a real Jellyfin server with Sonos speakers. The specs are in [docs/](docs/README.md).
 
 ## Build from source
 
@@ -114,7 +115,7 @@ To publish a test build: raise the version in `build.yaml` and `Directory.Build.
 ## Layout
 
 - `Jellyfin.Plugin.InternetRadio/`: the plugin
-- `docs/`: specs, designs and development notes ([index](docs/README.md))
+- `docs/`: the specs and reference notes ([index](docs/README.md))
 - `tools/`: packaging, the manifest updater and test helpers (most need a running Jellyfin test server)
 - `artwork/`: editable sources of the channel, station and folder images
 - `experiments/now-playing/`: the earlier Now Playing test plugin, whose song display is now part of the main plugin. Don't install it beside the main plugin.

@@ -2,12 +2,18 @@
 # resume of an endless stream. It plays by reading the stream over HTTP and stops reading on Pause.
 # Resume modes: "range" carries on, reopening the stream with a Range header if it was closed;
 # "giveup" stops 2 s after Play, which is what a real Sonos S1 seems to do with a live stream.
-# Add "drop" to close the stream on Pause.
-# Usage: fakesonos.py <ip> <port> <range|giveup> [drop]   (Jellyfin's LAN subnets must include <ip>)
+# Add "drop" to close the stream on Pause, "paced" to read at a steady pace (so a library song lasts),
+# "sameid" to report the same track id for every stream, as a speaker that swaps in its own track details would.
+# Usage: fakesonos.py <ip> <port> <range|giveup> [drop] [paced] [sameid]   (Jellyfin's LAN subnets must include <ip>)
 import http.server, socket, socketserver, struct, sys, threading, time, urllib.request, re, html
 
 IP, PORT, MODE = sys.argv[1], int(sys.argv[2]), sys.argv[3]
-DROP = len(sys.argv) > 4 and sys.argv[4] == 'drop'  # close the stream on Pause, like a renderer that lets go of a live stream
+DROP = 'drop' in sys.argv[4:]  # close the stream on Pause, like a renderer that lets go of a live stream
+PACED = 'paced' in sys.argv[4:]
+SAMEID = 'sameid' in sys.argv[4:]
+SAMEID_META = ('<DIDL-Lite xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:upnp="urn:schemas-upnp-org:metadata-1-0/upnp/" '
+               'xmlns="urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/"><item id="-1" parentID="-1" restricted="true">'
+               '<dc:title>stream</dc:title><upnp:class>object.item</upnp:class></item></DIDL-Lite>')
 UUID = 'RINCON_FAKE000000001400'
 UA = 'Linux UPnP/1.0 Sonos/63.2-89270 (ZPS9)'
 T0 = time.time()
@@ -123,6 +129,8 @@ def reader(gen):
             st['bytes'] += len(b)
             if st['state'] == 'TRANSITIONING':
                 st['state'] = 'PLAYING'
+        if PACED:
+            time.sleep(0.05)
 
 
 def soap(body):
@@ -180,7 +188,7 @@ def soap(body):
         elif action == 'GetTransportInfo':
             out = '<CurrentTransportState>%s</CurrentTransportState><CurrentTransportStatus>OK</CurrentTransportStatus><CurrentSpeed>1</CurrentSpeed>' % st['state']
         elif action == 'GetPositionInfo':
-            tm = '' if st['state'] == 'STOPPED' else html.escape(st['meta'])
+            tm = '' if st['state'] == 'STOPPED' else html.escape(SAMEID_META if SAMEID else st['meta'])
             out = '<Track>1</Track><TrackDuration>0:00:00</TrackDuration><TrackMetaData>%s</TrackMetaData><TrackURI>%s</TrackURI><RelTime>0:00:%02d</RelTime><AbsTime>NOT_IMPLEMENTED</AbsTime>' % (
                 tm, html.escape(st['uri']) if st['state'] != 'STOPPED' else '', min(59, st['bytes'] // 16000))
         elif action == 'GetMediaInfo':

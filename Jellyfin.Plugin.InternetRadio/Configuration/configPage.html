@@ -212,7 +212,7 @@
                             <input id="irShowNowPlaying" type="checkbox" is="emby-checkbox" />
                             <span>Show the song in the Jellyfin apps</span>
                         </label>
-                        <div class="fieldDescription checkboxFieldDescription">While a station plays, the web and Android apps show its current song and artist, also while they control a Sonos or other DLNA speaker. The song comes from the station's stream or, for Radio France and SomaFM, from the station's website. Stations that send no song info keep showing their name. After a change, reload the Jellyfin page in your browser.</div>
+                        <div class="fieldDescription checkboxFieldDescription">While a station plays, the web and Android apps show its current song and artist, also while they control a Sonos or other DLNA speaker. The song comes from the station's stream or, for Radio France and SomaFM, from the station's website. Stations that send no song info keep showing their name. While the apps control a speaker, they also check with the server every 10 seconds, so their player catches up if it falls behind. After a change, reload the Jellyfin page in your browser.</div>
                     </div>
                     <div id="irNowPlayingMessage" class="irMessage fieldDescription" role="status"></div>
                 </div>

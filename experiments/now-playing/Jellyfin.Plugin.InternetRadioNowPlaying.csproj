@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Test plugin for the now-playing investigation (docs/dev-notes/now-playing-investigation.md).
+  <!-- Test plugin for the now-playing investigation.
        Not part of the Internet Radio plugin; installs beside it. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>

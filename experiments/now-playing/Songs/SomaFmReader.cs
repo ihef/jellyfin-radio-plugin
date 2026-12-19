@@ -14,7 +14,7 @@ namespace Jellyfin.Plugin.InternetRadioNowPlaying.Songs;
 /// (<c>https://somafm.com/songs/{channel}.json</c>). Unlike the ICY title, it isn't cut short, it
 /// gives the album, and it works for SomaFM's HLS streams, which carry no ICY titles.
 /// </summary>
-/// <remarks>Address and field names from the open-source project rrradio (docs/dev-notes/song-data-sources.md).</remarks>
+/// <remarks>Address and field names from the open-source project rrradio.</remarks>
 public sealed partial class SomaFmReader
 {
     private readonly IHttpClientFactory _httpClientFactory;

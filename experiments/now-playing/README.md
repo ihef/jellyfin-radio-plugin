@@ -6,8 +6,6 @@ app, which uses the same page); since 0.3.0.0 also while those apps control a
 Sonos speaker over DLNA. It also has an admin page that lists the songs. It doesn't touch the station list or the
 channel. It lives on this task's branch only and is not part of the main plugin.
 
-The findings behind it are in [docs/song-data-sources.md](../../docs/dev-notes/song-data-sources.md).
-
 ## In the web player (0.2.0.0)
 
 While a station plays in a web browser, the player bar, the full-screen player

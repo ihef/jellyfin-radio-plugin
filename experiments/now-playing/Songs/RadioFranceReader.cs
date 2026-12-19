@@ -15,8 +15,8 @@ namespace Jellyfin.Plugin.InternetRadioNowPlaying.Songs;
 /// Info) from Radio France's livemeta address. Their Icecast streams carry no ICY titles.
 /// </summary>
 /// <remarks>
-/// Station numbers and address forms come from the open-source projects rrradio and cliamp
-/// (docs/dev-notes/song-data-sources.md). Not checked against Radio France's terms of use yet.
+/// Station numbers and address forms come from the open-source projects rrradio and cliamp.
+/// Not checked against Radio France's terms of use yet.
 /// </remarks>
 public sealed partial class RadioFranceReader
 {

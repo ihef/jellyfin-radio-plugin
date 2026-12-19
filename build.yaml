@@ -1,7 +1,7 @@
 ---
 name: "Internet Radio"
 guid: "96564202-29e6-4535-9347-54ca73347e36"
-version: "0.8.4.6"
+version: "0.8.4.7"
 targetAbi: "12.1.0.0"
 framework: "net10.0"
 overview: "Internet radio stations as a Jellyfin channel, with the song a station is playing shown in the Jellyfin apps"
@@ -19,6 +19,7 @@ owner: "ihef"
 artifacts:
 - "Jellyfin.Plugin.InternetRadio.dll"
 changelog: >
+  0.8.4.7: While you cast from the Jellyfin web, Android or iPad app (for example to a Sonos), the app's player now checks with the server every 10 seconds and when the app comes back to the front. If it was showing an old station, song or pause state, it catches up, and if its live connection to the server had gone quiet, it reopens it. It is part of the song display, so turning off Show the song in the Jellyfin apps turns it off too.
   0.8.4.6: No change to how the plugin works. First build published for testers on GitHub, with a plugin repository address to install and update from Dashboard > Plugins. The plugin's card names ihef as its owner.
   0.8.4.5: In the Jellyfin Roku app, AAC stations now play (the server sends them to the Roku the way it sends through-server stations), and the player shows the station's own logo instead of its folder's picture.
   0.8.4.4: Works better with the Jellyfin Roku and Android TV apps. On Roku, opening Internet Radio shows All stations and the folders, as the other apps do, instead of one long list with every station twice. In the Android TV and Fire TV app, stations play through the server; before, that app played no station at all.

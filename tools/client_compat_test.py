@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for test build 0.8.4.4 (Api/ClientCompatFilter.cs) on a Jellyfin test server, not Ira's.
+"""Checks for test build 0.8.4.4 (Api/ClientCompatFilter.cs) on a Jellyfin test server, not the project owner's.
 
 Usage: client_compat_test.py <base-url> <admin-token> <user-id>
 Needs two tools/livesrv.py streams: MP3 on 127.0.0.1:8201 and AAC on 127.0.0.1:8202.

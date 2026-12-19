@@ -10,7 +10,7 @@ namespace Jellyfin.Plugin.InternetRadio.NowPlaying;
 public static partial class TitleParser
 {
     /// <summary>
-    /// Picks the built-in pattern for a stream address, from the stations in Ira's home check.
+    /// Picks the built-in pattern for a stream address, from the stations in the project owner's home check.
     /// </summary>
     /// <param name="streamUrl">The stream address.</param>
     /// <returns>The pattern; <see cref="TitlePattern.ArtistTitle"/> when the host isn't known.</returns>
